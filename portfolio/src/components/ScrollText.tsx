@@ -1,3 +1,5 @@
+"use client";
+
 export default function ScrollText({ items }) {
   return (
     <span className="scroll-text inline-block relative h-[1.5em] overflow-hidden align-bottom">

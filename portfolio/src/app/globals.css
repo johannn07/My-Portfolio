@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 :root {
   --color-bg: rgb(25, 25, 25);
@@ -41,7 +38,7 @@
     left: 1rem;
     background: var(--color-accent);
     color: black;
-    paddiung: 0.5rem 1rem;
+    padding: 0.5rem 1rem;
     z-index: 100;
     font-weight: bold;
   }
