@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: rgb(25, 25, 25);
+  --color-bg-alt: rgb(20, 19, 19);
+  --color-accent: #adff2f;       /* greenyellow */
+  --color-accent-dark: darkgreen;
+  --font-serif: 'Times New Roman', Times, serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: white;
+    font-family: var(--font-serif);
+    line-height: 1.6;
+    word-spacing: 2px;
+  }
+
+  a { text-decoration: none;
+      color: white; }
+  
+  span.accent { color: var(--color-accent); }
+
+  hr {
+    border: none;
+    height: 1px;
+    background-color: var(--color-accent-dark);
+    width: 80%;
+    margin: 0 auto;
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--color-accent);
+    color: black;
+    paddiung: 0.5rem 1rem;
+    z-index: 100;
+    font-weight: bold;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@layer components {
+  .ham-bar {
+    @apply absolute left-1/2 -translate-x-1/2 w-full h-[4px] bg-[var(--color-accent)] rounded-full transition-all duration-500;
+  }
+  .top-bar { top: 25%; }
+  .mid-bar { top: 50%; height: 2px; }
+  .bot-bar { top: 75%; }
+  
+  .open-top { top: 50% !important; transform: translate(-50%, -50%) rotate(45deg); }
+  .open-mid { opacity: 0; }
+  .open-bot { top: 50% !important; transform: translate(-50%, calc(50% - 3px)) rotate(-45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
