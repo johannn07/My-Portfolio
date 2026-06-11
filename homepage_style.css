@@ -1,0 +1,408 @@
+/* Base styles*/
+body {
+    background-color: rgb(25, 25, 25);
+    color: white;
+    font-family:'Times New Roman', Times, serif;
+    height: 100vh;
+    line-height: 1.6;
+    word-spacing: 2px;
+    text-align: justify;
+}
+
+h1 {
+    font-size: 100px;
+}
+
+h3 {
+    font-size: 50px;
+}
+
+p {
+    font-size: 25px;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+span {
+    color: greenyellow;
+}
+
+hr {
+    border: none;
+    width: 80%;
+    height: 1px;
+    background-color: darkgreen;
+}
+
+header {
+    display: flex;
+    margin: 25px 15px;
+    font-size: 30px;
+} 
+    .logo {
+        position: fixed;
+        color: greenyellow;
+        margin-left: 20px;
+    }
+
+    .off-screen-menu {
+        background-color: rgb(20, 19, 19);
+        height: 100vh;
+        width: 100%;
+        max-width: 400px;
+        position: fixed;
+        top: 0;
+        right: -250px;
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 100px;
+        text-align: right;
+        font-size: 3rem;
+        transition: 1s ease;
+        z-index: 1;
+    }
+
+    .off-screen-menu ul {
+        position: fixed;
+        right: -100px;
+        list-style: none;
+        opacity: 0;
+        transition: 1s ease;
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+    }
+
+    .off-screen-menu.active {
+        right: 0;
+        opacity: 100;
+    }
+    
+    .off-screen-menu.active ul {
+        right: -100px;
+        opacity: 100;
+    }
+
+    .off-screen-menu a{
+        display: block;
+        width: 100%;
+        transition: 0.7s ease;
+    }
+
+    .off-screen-menu a:hover {
+        transform: translateX(-75px);
+        color: greenyellow;
+        font-family: 'Courier New';
+    }
+
+    .ham-nav {
+        padding: 1rem;
+        display: flex;
+        background-color: rgb(25, 25, 25);
+        position: fixed;
+        margin-right: 25px;
+        right: 0;
+        border-radius: 50px;
+        z-index: 1;
+        transition: 0.5s ease;
+    }
+
+    .ham-nav:hover {
+        background-color: rgb(20, 19, 19);
+    }
+
+    .ham-menu {
+         height: 30px;
+         width: 30px;
+         margin-left: auto;
+         position: relative;
+         transition: 0.5s ease;
+    }
+
+    .ham-menu:hover {
+        transform: scale(1.1);
+    }
+
+    .ham-menu span {
+        height: 4px;
+        width: 100%;
+        background-color: greenyellow;
+        border-radius: 25px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.5s ease;
+    }
+
+    .ham-menu span:nth-child(1){
+        top: 25%;
+    }
+
+    .ham-menu span:nth-child(2){
+        height: 2px;
+    }
+
+    .ham-menu span:nth-child(3){
+        top: 75%;
+    }
+
+    .ham-nav.active {
+        background-color: rgb(20, 19, 19);
+    }
+
+    .ham-nav.active:hover {
+        background-color: rgb(25, 25, 25);
+    }
+
+    .ham-menu.active span:nth-child(1){
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+        background-color: greenyellow;
+    }
+
+    .ham-menu.active span:nth-child(2){
+        opacity: 0;
+    }
+
+    .ham-menu.active span:nth-child(3){
+        top: 50%;
+        transform: translate(-50%, calc(50% + -3px)) rotate(-45deg);
+        background-color: greenyellow;
+    }
+
+footer{
+    position: relative;
+    height: 300px;
+    background-color: lightgrey;
+    color: green;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+    
+    .footer-content {
+        position: fixed;
+        height: 300px;
+        bottom: 0;
+        display: flex;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        width: 80%;
+        margin: 0px 10%;
+    } 
+
+    .footer-content p {
+        font-size: 20px;
+    }
+
+    .footer-main {
+        text-align: left;
+        width: 100%;
+        max-width: 500px;
+        height: 300px;
+    }
+
+    .footer-main h3 {
+        height: 150px;
+        margin-top: 0;
+        font-size: 100px;
+    }
+
+    .navigations {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 200px;
+        height: fit-content;
+    }
+
+    .navigations a {
+        font-size: 15px;
+        line-height: 2;
+        color: darkgreen;
+    }
+
+    .contacts {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 20px;
+        width: 100%;
+        max-width: 200px;
+        height: fit-content;
+    }
+
+    .contacts a {
+        font-size: 15px;
+        line-height: 2;
+        color: darkgreen;
+    }
+
+    .social-icons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 200px;
+        height: fit-content;
+        margin: 0px 0px 50px;
+    }
+
+    .social-icons p {
+        max-width: 200px;
+        width: 100%;
+    }
+
+    .social-icons a i {
+        border: 2px solid darkgreen;
+        padding: 10px;
+        gap: 7px;
+        font-size: 20px;
+        transition: 0.5s ease;
+        color: darkgreen;
+    }
+
+    .social-icons a:hover .fa-facebook {
+        color: darkslateblue;
+        transform: translateY(-5px) scale(1.1);
+    }
+
+    .social-icons a:hover .fa-instagram {
+        color: darkgoldenrod;
+        transform: translateY(-5px) scale(1.1);
+    }
+
+/* Content styles */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 10px;
+    margin: 25px 100px 100px;
+    height: fit-content;
+    /* background-color: green; */
+}
+
+    .home-img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1 1 500px;
+        width: 500px;
+        height: 500px;
+        /* background-color: red; */
+    }
+
+    .home-img img {
+        width: 500px;
+        height: auto;
+    }
+
+    .home-content {
+        flex: 2 1 700px;
+        width: 80%;
+        height: fit-content;
+        text-align:justify;
+        margin: 50px 100px;
+        /* background-color: blue; */
+    }
+
+    .home-content a {
+        font-size: 30px;
+        color: greenyellow;
+    }
+
+    .home-content a i {
+        transition: 0.7s ease;
+    }
+
+    .home-content a:hover i{
+        transform: translateX(20px);
+    }
+
+    .scroll {
+        display: inline-block;
+        position: relative;
+        text-align: center;
+        height: 1.5em;
+        overflow: hidden;
+        vertical-align: bottom;
+        /* background-color: red; */
+    }
+
+    .scroll span {
+        display: flex;
+        flex-direction: column;
+        animation: scroll 7s infinite;
+    }
+
+@keyframes scroll{
+    0%, 100%{ transform: translateY(0%); }
+    25% { transform: translateY(-100%); }
+    50% { transform: translateY(-200%); }
+    75% { transform: translateY(-100%); }
+}
+
+.project { 
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: flex-start;
+    margin: 25px 100px 100px;
+    height: 150vh;
+    z-index: 1;
+    background-color: blue;
+}
+
+    .project h1 {
+        width: 100%;
+        background-color: green;
+    }
+
+    .project-content {
+        display: flex;
+        width: 100%;
+        height: 500px;
+        background-color: red;
+    }
+    
+        .projects {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            width: 100%;
+            height: fit-content;
+            margin: 0;
+            background-color: grey;
+        }
+
+            .project-name {
+                height: 100px;
+                width: 100%;
+                max-width: 100%;
+                background-color: blanchedalmond;
+            }
+
+            .project-game {
+                height: 300px;
+                max-height: 300px;
+                width: 100%;
+                max-width: 100%;
+                background-color: blueviolet;
+            }
+
+            .project-description {
+                height: 200px;
+                width: 100%;
+                max-width: 100%;
+                background-color: brown;
+            }
