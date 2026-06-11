@@ -49,6 +49,14 @@
   .skip-link:focus {
     top: 1rem;
   }
+
+  @keyframes scroll {
+    0%, 100% { transform: translateY(0); }
+    25%       { transform: translateY(-100%); }
+    50%       { transform: translateY(-200%); }
+    75%       { transform: translateY(-100%); }
+  }
+  .animate-scroll { animation: scroll 7s infinite; }
 }
 
 @layer components {
@@ -58,7 +66,7 @@
   .top-bar { top: 25%; }
   .mid-bar { top: 50%; height: 2px; }
   .bot-bar { top: 75%; }
-  
+
   .open-top { top: 50% !important; transform: translate(-50%, -50%) rotate(45deg); }
   .open-mid { opacity: 0; }
   .open-bot { top: 50% !important; transform: translate(-50%, calc(50% - 3px)) rotate(-45deg); }
