@@ -7,8 +7,8 @@ export default function ProjectsTeaser() {
 
   return (
     <section className="px-6 md:px-24 py-20">
-      <h2 className="text-[clamp(2rem,5vw,3.5rem)] mb-10">Projects</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <h2 className="text-[clamp(2rem,5vw,3.5rem)] mb-10 font-bold text-(--color-accent) text-center">Projects</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
         {featured.map(p => <ProjectCard key={p.id} project={p} />)}
       </div>
       <div className="mt-10">

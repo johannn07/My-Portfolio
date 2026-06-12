@@ -2,16 +2,17 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="relative h-70 text-green-900" style={{clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"}}>
-      <div className="fixed bottom-0 w-full h-70 flex flex-wrap bg-gray-100 justify-between gap-8 p-12 md:px-24">
+    <footer className="relative h-70 text-(--color-accent-dark)" style={{clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"}}>
+      <div className="fixed bottom-0 w-full h-70 flex flex-wrap bg-white justify-between gap-8 p-12 md:px-24">
         <div>
-          <h3 className="text-[clamp(4rem,12vw,8rem)] md:text-10xl font-bold text-green-800 leading-none">Johan</h3>
+          <h3 className="text-[clamp(4rem,12vw,8rem)] md:text-10xl font-bold text-(--color-accent-dark) leading-none">Johan</h3>
         </div>
         <nav aria-label="Footer navigation" className="flex flex-col gap-1 text-sm">
           <p className="font-bold mb-1 text-3xl">Navigations</p>
-          <Link href="/" className="text-green-700 text-lg hover:underline">Home</Link>
-          <Link href="/projects" className="text-green-700 text-lg hover:underline">Projects</Link>
-          <Link href="/about" className="text-green-700 text-lg hover:underline">About</Link>
+          <Link href="/" className="text-(--color-accent-dark) text-lg hover:underline">Home</Link>
+          <Link href="/projects" className="text-(--color-accent-dark) text-lg hover:underline">Projects</Link>
+          <Link href="/certifications" className="text-(--color-accent-dark) text-lg hover:underline">Certifications</Link>
+          <Link href="/about" className="text-(--color-accent-dark) text-lg hover:underline">About</Link>
         </nav>
         <address className="not-italic flex flex-col gap-1 text-sm">
           <p className="font-bold mb-1 text-3xl">Contacts</p>
@@ -28,7 +29,7 @@ export default function Footer() {
             <a href="https://web.facebook.com/johntiklo6817" aria-label="Facebook" className="border-2 border-green-800 p-2 text-green-800 hover:text-indigo-700 transition-colors duration-500">
               <i className="fa-brands fa-facebook text-xl" />
             </a>
-            <a href="https://github.com/johannn07" aria-label="GitHub" className="border-2 border-green-800 p-2 text-green-800 hover:text-indigo-700 transition-colors duration-500">
+            <a href="https://github.com/johannn07" aria-label="GitHub" className="border-2 border-green-800 p-2 text-green-800 hover:text-gray-700 transition-colors duration-500">
               <i className="fa-brands fa-github text-xl" />
             </a>
           </div>
