@@ -9,13 +9,13 @@ export default function AboutPage() {
       <h1 className="text-[clamp(2.5rem,7vw,6rem)] leading-none mb-6">About Me</h1>
       <h2 className="text-[clamp(1.2rem,3vw,2.5rem)] mb-2">
         Your AVERAGE{" "}
-        <span className="text-[var(--color-accent)]">Chess Player</span>,{" "}
-        <span className="text-[var(--color-accent)]">Artist</span>,{" "}
-        <span className="text-[var(--color-accent)]">Person</span>
+        <span className="text-(--color-accent)">Chess Player</span>,{" "}
+        <span className="text-(--color-accent)">Artist</span>,{" "}
+        <span className="text-(--color-accent)">Person</span>
       </h2>
       <p className="text-lg text-gray-400 mb-2">DOST Scholar · CIT-U Junior</p>
       <p className="text-[clamp(1rem,1.8vw,1.4rem)] mt-6 mb-4">
-        Hi, I'm <span className="text-[var(--color-accent)]">Joh</span>n <span className="text-[var(--color-accent)]">An</span>thony —
+        Hi, I'm <span className="text-(--color-accent)">Joh</span>n <span className="text-(--color-accent)">An</span>thony —
         an aspiring full stack developer with a touch of game development.
       </p>
       <p className="text-[clamp(1rem,1.8vw,1.4rem)] mb-4">

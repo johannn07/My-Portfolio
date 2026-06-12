@@ -3,7 +3,7 @@
 :root {
   --color-bg: rgb(25, 25, 25);
   --color-bg-alt: rgb(20, 19, 19);
-  --color-accent: #adff2f;       /* greenyellow */
+  --color-accent: #adff2f;
   --color-accent-dark: darkgreen;
   --font-serif: 'Times New Roman', Times, serif;
 }
@@ -24,9 +24,9 @@
 
   hr {
     border: none;
-    height: 1px;
+    height: 2px;
     background-color: var(--color-accent-dark);
-    width: 80%;
+    width: 90%;
     margin: 0 auto;
   }
 }
@@ -53,20 +53,31 @@
     50%       { transform: translateY(-200%); }
     75%       { transform: translateY(-100%); }
   }
-  .animate-scroll { animation: scroll 7s infinite; }
+  .animate-scroll { animation: scroll 8s infinite; }
 }
 
 @layer components {
   .ham-bar {
-    @apply absolute left-1/2 -translate-x-1/2 w-full h-[4px] bg-[var(--color-accent)] rounded-full transition-all duration-500;
+    @apply absolute left-1/2 -translate-x-1/2 w-full h-1 rounded-full transition-all duration-500;
+    background-color: var(--color-accent);
   }
   .top-bar { top: 25%; }
-  .mid-bar { top: 50%; height: 2px; }
+  .mid-bar { top: calc(50% + 1px); height: 3px;}
   .bot-bar { top: 75%; }
 
-  .open-top { top: 50% !important; transform: translate(-50%, -50%) rotate(45deg); }
-  .open-mid { opacity: 0; }
-  .open-bot { top: 50% !important; transform: translate(-50%, calc(50% - 3px)) rotate(-45deg); }
+  .open-top { top: 50% !important; transform: translate(-0%, -50%) rotate(45deg); }
+  .open-mid { opacity: 0;}
+  .open-bot { top: 50% !important; transform: translate(-0%, calc(50% - 3px)) rotate(-45deg); }
+
+  .ham-nav:hover .ham-bar {
+    height: 5px;
+    background-color: var(--color-bg);
+  }
+
+  .ham-nav:hover .mid-bar {
+    height: 3px;
+    top: calc(50% + 1px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -76,22 +87,9 @@
   }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
