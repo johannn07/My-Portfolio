@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="relative h-70 text-green-900" style={{clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"}}>
       <div className="fixed bottom-0 w-full h-70 flex flex-wrap bg-gray-100 justify-between gap-8 p-12 md:px-24">
         <div>
-          <h3 className="text-9xl md:text-10xl font-bold text-green-800 leading-none">Johan</h3>
+          <h3 className="text-[clamp(4rem,12vw,8rem)] md:text-10xl font-bold text-green-800 leading-none">Johan</h3>
         </div>
         <nav aria-label="Footer navigation" className="flex flex-col gap-1 text-sm">
           <p className="font-bold mb-1 text-3xl">Navigations</p>
@@ -20,14 +20,16 @@ export default function Footer() {
             johnanthonysb@gmail.com
           </a>
         </address>
-        <div className="flex flex-col gap-3 text-sm">
-          <p className="font-bold text-3xl">Follow me</p>
+        <div className="flex flex-col gap-3 text-sm justify-end">
           <div className="flex gap-3">
-            <a href="https://www.instagram.com/there.anth/" aria-label="Instagram" className="border-2 border-green-800 p-2 text-green-800 hover:text-yellow-700 transition-colors duration-500">
+            <a href="https://www.instagram.com/iz_johannn/" aria-label="Instagram" className="border-2 border-green-800 p-2 text-green-800 hover:text-yellow-700 transition-colors duration-500">
               <i className="fa-brands fa-instagram text-xl" />
             </a>
             <a href="https://web.facebook.com/johntiklo6817" aria-label="Facebook" className="border-2 border-green-800 p-2 text-green-800 hover:text-indigo-700 transition-colors duration-500">
               <i className="fa-brands fa-facebook text-xl" />
+            </a>
+            <a href="https://github.com/johannn07" aria-label="GitHub" className="border-2 border-green-800 p-2 text-green-800 hover:text-indigo-700 transition-colors duration-500">
+              <i className="fa-brands fa-github text-xl" />
             </a>
           </div>
         </div>

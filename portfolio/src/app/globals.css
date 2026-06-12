@@ -56,30 +56,6 @@
   .animate-scroll { animation: scroll 8s infinite; }
 }
 
-@layer components {
-  .ham-bar {
-    @apply absolute left-1/2 -translate-x-1/2 w-full h-1 rounded-full transition-all duration-500;
-    background-color: var(--color-accent);
-  }
-  .top-bar { top: 25%; }
-  .mid-bar { top: calc(50% + 1px); height: 3px;}
-  .bot-bar { top: 75%; }
-
-  .open-top { top: 50% !important; transform: translate(-0%, -50%) rotate(45deg); }
-  .open-mid { opacity: 0;}
-  .open-bot { top: 50% !important; transform: translate(-0%, calc(50% - 3px)) rotate(-45deg); }
-
-  .ham-nav:hover .ham-bar {
-    height: 5px;
-    background-color: var(--color-bg);
-  }
-
-  .ham-nav:hover .mid-bar {
-    height: 3px;
-    top: calc(50% + 1px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
