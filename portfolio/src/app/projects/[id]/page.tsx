@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   const { title, description, tags, role, period, liveUrl, repoUrl, highlights, images } = project;
 
   return (
-    <section className="px-6 md:px-24 pt-32 pb-48 max-w-4xl mx-auto">
+    <section className="px-6 md:px-24 pt-32 pb-48 max-w-screen mx-auto">
 
       {/* Back */}
       <Link
@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
       {highlights && highlights.length > 0 && (
         <div className="mb-10">
           <h2 className="text-xl font-bold text-(--color-accent) mb-4">
-            What I built
+            My Contributions
           </h2>
           <ul className="flex flex-col gap-3">
             {highlights.map((point, i) => (

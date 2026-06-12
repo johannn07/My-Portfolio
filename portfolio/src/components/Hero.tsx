@@ -25,10 +25,6 @@ export default function Hero() {
           My first experience with programming was in college — I didn't expect to fall in love with it.
           Now I'm expanding my horizon by trying different things.
         </p>
-        <Link href="/about" className="text-(--color-accent) text-2xl group">
-          Get to know me{" "}
-          <i className="fas fa-arrow-right transition-transform duration-700 group-hover:translate-x-5 inline-block" />
-        </Link>
       </div>
     </section>
   );
