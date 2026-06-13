@@ -2,7 +2,7 @@ import { certifications } from "@/data/certifications";
 import Link from "next/link";
 
 export default function CertificationsSection() {
-  const preview = certifications.slice(0, 3);
+  const featured = certifications.filter(cert => cert.featured);
 
   return (
     <section className="px-6 md:px-24 py-20">
@@ -10,8 +10,8 @@ export default function CertificationsSection() {
         Certifications
       </h2>
 
-      <div className="flex flex-col gap-4 max-w-3xl mx-auto">
-        {preview.map((cert) => (
+      <div className="flex flex-col gap-4 max-w-5xl mx-auto">
+        {featured.map((cert) => (
           <div
             key={cert.id}
             className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-(--color-accent-dark) bg-(--color-bg-alt) rounded-lg px-5 py-4 hover:border-(--color-accent) transition-colors duration-300"
@@ -37,13 +37,6 @@ export default function CertificationsSection() {
             )}
           </div>
         ))}
-      </div>
-
-      <div className="mt-10 max-w-3xl mx-auto">
-        <Link href="/certifications" className="text-(--color-accent) text-xl group">
-          See all certifications{" "}
-          <i className="fas fa-arrow-right transition-transform duration-700 group-hover:translate-x-5 inline-block" />
-        </Link>
       </div>
     </section>
   );

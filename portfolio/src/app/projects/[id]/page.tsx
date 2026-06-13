@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* Back */}
       <Link
-        href="/projects"
+        href="/"
         className="text-(--color-accent) text-sm mb-10 inline-block hover:underline"
       >
         ← Back to Projects

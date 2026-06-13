@@ -9,15 +9,12 @@ export default function HomePage() {
       <section id="hero">
         <Hero />
       </section>
-      <hr />
       <section id="projects">
         <ProjectsSection />
       </section>
-      <hr />
       <section id="certifications">
         <CertificationsSection />
       </section>
-      <hr />
       <section id="contact">
         <ContactSection />
       </section>

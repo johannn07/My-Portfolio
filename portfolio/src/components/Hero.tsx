@@ -4,7 +4,7 @@ import ScrollText from "./ScrollText";
 
 export default function Hero() {
   return (
-    <section className="flex flex-wrap items-center justify-center gap-4 px-6 md:px-24 pt-32 pb-24 min-h-screen">
+    <section className="flex flex-col items-center justify-center gap-4 px-6 md:px-24 pt-32 pb-24 min-h-screen">
       <div className="flex-1 basis-[280px] max-w-[500px] flex justify-center">
         <Image
           src="/me.jpg"

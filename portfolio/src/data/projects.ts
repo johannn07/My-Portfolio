@@ -18,12 +18,13 @@ export const projects: Project[] = [
     id: "project-one",
     title: "Chroma",
     description:
-      "A tactical action-adventure game where you wield color-based magic and hunt chromatic beasts.",
+      "A tactical action-adventure game where you wield color-based magic and hunt chromatic beasts. Chroma is built using Godot Engine during Global Game Jam 2026 - Cebu Edition. The gamejam was a 48-hour event where teams had to create a game based on the theme 'Color'. The game was hailed as the 'Champion' and also won 'People's Choice' and 'Best Visuals' awards.",
     tags: ["Godot", "GDScript", "GDShader", "Game Development"],
     href: "/projects/project-one",
     featured: true,
     role: "Backend Developer",
     period: "January 30, 2026 - February 1, 2026",
+    liveUrl: "https://xienshane.itch.io/chroma",
     repoUrl: "https://github.com/johannn07/Chroma",
     highlights: [
       "Implemented core gameplay mechanics including player movement, combat, and enemy AI.",
