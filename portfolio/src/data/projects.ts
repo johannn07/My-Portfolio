@@ -11,6 +11,7 @@ export interface Project {
   repoUrl?: string;
   highlights?: string[];
   images?: string[]; // paths under /public
+  videos?: string[]; // paths under /public
 }
 
 export const projects: Project[] = [
@@ -32,9 +33,16 @@ export const projects: Project[] = [
       "Implemented game logic and state management including player stats.",
     ],
     images: [
-    "/projects/chroma-1.png",
-    "/projects/chroma-2.png",
-  ],
+      "/projects/chroma-1.png",
+      "/projects/chroma-2.png",
+      "/projects/chroma-3.png",
+      "/projects/chroma-4.png",
+      "/projects/chroma-5.png",
+      "/projects/chroma-6.png",
+    ],
+    videos: [
+      "/projects/chroma-trailer.mp4",
+    ],
   },
   {
     id: "project-two",

@@ -33,7 +33,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="flex items-center justify-between px-6 py-5 fixed w-full z-50 bg-(--color-bg) bg-opacity-80 backdrop-blur-sm">
+    <header className="flex items-center justify-between px-6 py-5 fixed w-full z-50 bg-transparent backdrop-blur-sm">
       <a
         href="#hero"
         onClick={(e) => { e.preventDefault(); handleNav("#hero"); }}
@@ -49,7 +49,7 @@ export default function Navbar() {
             key={href}
             href={href}
             onClick={(e) => { e.preventDefault(); handleNav(href); }}
-            className={`transition-all duration-300 ${
+            className={`transition-all duration-300 text-[20px] ${
               active === href.slice(1)
                 ? "text-(--color-accent)"
                 : "text-white hover:text-(--color-accent)"

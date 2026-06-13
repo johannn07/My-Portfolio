@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((p) => p.id === id);
   if (!project) notFound();
 
-  const { title, description, tags, role, period, liveUrl, repoUrl, highlights, images } = project;
+  const { title, description, tags, role, period, liveUrl, repoUrl, highlights, images, videos } = project;
 
   return (
     <section className="px-6 md:px-24 pt-32 pb-48 max-w-screen mx-auto">
@@ -70,17 +70,23 @@ export default async function ProjectPage({ params }: Props) {
         {description}
       </p>
 
-      {/* Screenshots */}
-      {images && images.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-          {images.map((src, i) => (
-            <div key={i} className="relative aspect-video rounded-lg overflow-hidden border border-(--color-accent-dark)">
-              <Image
+      {(images?.length || videos?.length) && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+          {videos?.map((src, i) => (
+            <div key={`v${i}`} className="relative aspect-video rounded-lg overflow-hidden border border-(--color-accent-dark)">
+              <video
                 src={src}
-                alt={`${title} screenshot ${i + 1}`}
-                fill
-                className="object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
               />
+            </div>
+          ))}
+          {images?.map((src, i) => (
+            <div key={`i${i}`} className="relative aspect-video rounded-lg overflow-hidden border border-(--color-accent-dark)">
+              <Image src={src} alt={`${title} screenshot ${i + 1}`} fill className="object-cover" />
             </div>
           ))}
         </div>
@@ -89,12 +95,12 @@ export default async function ProjectPage({ params }: Props) {
       {/* Highlights */}
       {highlights && highlights.length > 0 && (
         <div className="mb-10">
-          <h2 className="text-xl font-bold text-(--color-accent) mb-4">
+          <h2 className="text-3xl font-bold text-(--color-accent) mb-4">
             My Contributions
           </h2>
           <ul className="flex flex-col gap-3">
             {highlights.map((point, i) => (
-              <li key={i} className="flex gap-3 text-gray-300 text-base">
+              <li key={i} className="flex gap-3 text-gray-300 text-[clamp(0.9rem,1.5vw,1.1rem)]">
                 <span className="text-(--color-accent) mt-1 shrink-0">▹</span>
                 {point}
               </li>
