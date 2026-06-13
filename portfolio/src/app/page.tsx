@@ -1,16 +1,26 @@
-import CertificationsTeaser from "@/components/CertificationsTeaser";
+import CertificationsSection from "@/components/CertificationsSection";
+import ContactSection from "@/components/ContactSection";
 import Hero from "@/components/Hero";
-import ProjectsTeaser from "@/components/ProjectsTeaser";
+import ProjectsSection from "@/components/ProjectsSection";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <section id="hero">
+        <Hero />
+      </section>
       <hr />
-      <ProjectsTeaser />
+      <section id="projects">
+        <ProjectsSection />
+      </section>
       <hr />
-      <CertificationsTeaser />
+      <section id="certifications">
+        <CertificationsSection />
+      </section>
       <hr />
+      <section id="contact">
+        <ContactSection />
+      </section>
     </>
   );
 }

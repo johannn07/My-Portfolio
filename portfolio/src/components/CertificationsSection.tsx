@@ -1,7 +1,7 @@
 import { certifications } from "@/data/certifications";
 import Link from "next/link";
 
-export default function CertificationsTeaser() {
+export default function CertificationsSection() {
   const preview = certifications.slice(0, 3);
 
   return (

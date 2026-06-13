@@ -2,13 +2,13 @@ import ProjectCard from "./ProjectCard";
 import { projects } from "@/data/projects";
 import Link from "next/link";
 
-export default function ProjectsTeaser() {
+export default function ProjectsSection() {
   const featured = projects.filter(p => p.featured);
 
   return (
     <section className="px-6 md:px-24 py-20">
       <h2 className="text-[clamp(2rem,5vw,3.5rem)] mb-10 font-bold text-(--color-accent) text-center">Projects</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
         {featured.map(p => <ProjectCard key={p.id} project={p} />)}
       </div>
       <div className="mt-10">

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   --color-bg: rgb(25, 25, 25);
   --color-bg-alt: rgb(20, 19, 19);
@@ -53,7 +57,7 @@
     50%       { transform: translateY(-200%); }
     75%       { transform: translateY(-100%); }
   }
-  .animate-scroll { animation: scroll 8s infinite; }
+  .animate-scroll { animation: scroll 5s infinite; }
 }
 
 @media (prefers-reduced-motion: reduce) {
