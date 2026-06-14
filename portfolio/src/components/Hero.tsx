@@ -15,7 +15,7 @@ export default function Hero() {
           className="w-full h-auto"
         />
       </div>
-      <div className="flex-2 basis-[320px] max-w-[700px] text-justify">
+      <div className="flex-2 basis-[320px] max-w-[700px] text-pretty">
         <h1 className="text-[clamp(2rem,6vw,4rem)] leading-tight mb-4">
           <span className="text-(--color-accent)">Johan</span> is an aspiring{" "}
           <ScrollText items={["Front-end", "Back-end", "Game"]} /> Developer
@@ -25,6 +25,15 @@ export default function Hero() {
           My first experience with programming was in college — I didn't expect to fall in love with it.
           Now I'm expanding my horizon by trying different things.
         </p>
+        <div className="flex gap-4 flex-wrap mt-2">
+          <a href="#projects" className="px-5 py-2.5 bg-(--color-accent) text-black text-sm font-semibold rounded hover:opacity-90 transition-opacity">
+            See my work
+          </a>
+          <a href="/Johan_Resume.pdf" target="_blank" rel="noopener noreferrer"
+            className="px-5 py-2.5 border border-(--color-accent) text-(--color-accent) text-sm font-semibold rounded hover:bg-(--color-accent) hover:text-black transition-colors">
+            Download CV
+          </a>
+        </div>
       </div>
     </section>
   );

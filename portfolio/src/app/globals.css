@@ -9,16 +9,19 @@ html {
   --color-bg-alt: rgb(20, 19, 19);
   --color-accent: #adff2f;
   --color-accent-dark: darkgreen;
-  --font-serif: 'Times New Roman', Times, serif;
 }
 
 @layer base {
   body {
     background-color: var(--color-bg);
     color: white;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     line-height: 1.6;
     word-spacing: 2px;
+  }
+
+  h1, h2 {
+    font-family: var(--font-serif);
   }
 
   a { text-decoration: none;

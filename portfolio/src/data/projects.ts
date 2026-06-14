@@ -56,10 +56,10 @@ export const projects: Project[] = [
     period: "February 2026 - May 2026",
     repoUrl: "https://github.com/johannn07/IT342_G5_Besanez_CookBook",
     highlights: [
-      "Basically built the entire app from scratch, including backend API, React web frontend, and Android mobile app.",
-      "Designed and implemented RESTful API with Spring Boot for recipe management and user authentication.",
-      "Built responsive React UI for web users to easily manage their recipes and collections.",
-      "Developed Android app with Kotlin, allowing users to access their recipes on the go.",
+      "Solo-architected a full-stack recipe platform: Spring Boot REST API, React web client, and Kotlin Android app.",
+      "Designed JWT-secured endpoints for recipe CRUD, user auth, and collection management.",
+      "Built responsive React UI with search, filtering, and category views.",
+      "Published Android app with Kotlin supporting offline-first recipe browsing.",
     ],
     images: [
       "/projects/cookbook-1.png",

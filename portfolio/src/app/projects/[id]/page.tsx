@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
           {images?.map((src, i) => (
             <div key={`i${i}`} className="relative aspect-video rounded-lg overflow-hidden border border-(--color-accent-dark)">
-              <Image src={src} alt={`${title} screenshot ${i + 1}`} fill className="object-cover" />
+              <Image src={src} alt={`${title} screenshot ${i + 1}`} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover" />
             </div>
           ))}
         </div>
