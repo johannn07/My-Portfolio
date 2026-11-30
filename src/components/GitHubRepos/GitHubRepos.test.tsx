@@ -40,6 +40,17 @@ describe('GitHubRepos', () => {
     expect(await screen.findByText('No other public repositories yet.')).toBeInTheDocument()
   })
 
+  it('gives up and shows the fallback when the request stalls', async () => {
+    // A fetch that never answers on its own, only rejects when aborted.
+    const stalled = ((_url: string, init?: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')))
+      })) as unknown as typeof fetch
+    render(<GitHubRepos user="johannn07" fetchImpl={stalled} timeoutMs={50} />)
+    expect(screen.getByRole('status')).toHaveTextContent('Loading repositories…')
+    expect(await screen.findByText('Couldn’t load repositories right now.')).toBeInTheDocument()
+  })
+
   it('announces status politely', () => {
     render(<GitHubRepos user="johannn07" fetchImpl={json(200, [])} />)
     expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite')

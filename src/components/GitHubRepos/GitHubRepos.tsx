@@ -14,20 +14,28 @@ const EXCLUDE = [
 
 type State = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; repos: RepoCard[] }
 
-type Props = { user: string; fetchImpl?: typeof fetch }
+type Props = { user: string; fetchImpl?: typeof fetch; timeoutMs?: number }
 
-export function GitHubRepos({ user, fetchImpl }: Props) {
+export function GitHubRepos({ user, fetchImpl, timeoutMs = 8000 }: Props) {
   const [state, setState] = useState<State>({ kind: 'loading' })
   const profileUrl = `https://github.com/${user}`
 
   useEffect(() => {
     const ctrl = new AbortController()
+    let unmounted = false
+    // A stalled connection shouldn't leave the skeleton spinning forever.
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs)
     fetchRepos(user, fetchImpl ?? fetch, ctrl.signal).then((res) => {
-      if (ctrl.signal.aborted) return
+      clearTimeout(timer)
+      if (unmounted) return
       setState(res.ok ? { kind: 'ready', repos: toRepoCards(res.repos, { exclude: EXCLUDE }) } : { kind: 'error' })
     })
-    return () => ctrl.abort()
-  }, [user, fetchImpl])
+    return () => {
+      unmounted = true
+      clearTimeout(timer)
+      ctrl.abort()
+    }
+  }, [user, fetchImpl, timeoutMs])
 
   const status =
     state.kind === 'loading'

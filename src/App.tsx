@@ -9,9 +9,11 @@ import { GitHubRepos } from './components/GitHubRepos/GitHubRepos'
 import { ContactForm } from './components/ContactForm/ContactForm'
 import { ToastProvider } from './components/Toast/Toast'
 import { useReveal } from './hooks/useReveal'
+import { useScrollToHash } from './hooks/useScrollToHash'
 
 export default function App() {
   useReveal()
+  useScrollToHash()
   return (
     <ToastProvider>
       <a href="#main" className="skip-link">
