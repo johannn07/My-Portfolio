@@ -9,7 +9,9 @@ import styles from './Hero.module.css'
 export function Hero() {
   const resume = about.downloads[0]
   return (
-    <section id="home" aria-labelledby="home-heading" className={styles.hero}>
+    <>
+    <div id="home" data-anchor aria-hidden="true" />
+    <section aria-labelledby="home-heading" className={styles.hero} data-stack>
       <div className={styles.inner}>
         <div className={styles.photo} data-intro="1">
           <PhotoSwap photos={profile.photos} />
@@ -61,5 +63,6 @@ export function Hero() {
         </div>
       </div>
     </section>
+    </>
   )
 }

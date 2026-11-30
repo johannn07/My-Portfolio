@@ -217,35 +217,56 @@
   color: var(--accent);
 }
 
-.next {
+/* Previous on the left, next on the right. */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pageLink {
   display: grid;
   gap: 0.2rem;
-  justify-self: end;
+  min-width: 0;
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  text-align: right;
   text-decoration: none;
   transition: border-color 150ms ease, transform 200ms var(--ease-out);
 }
 
-.next:hover {
+.pageLink:hover {
   border-color: var(--accent);
+}
+
+.prev:hover {
+  transform: translateX(-3px);
+}
+
+.next {
+  text-align: right;
+}
+
+.next:hover {
   transform: translateX(3px);
 }
 
-.nextLabel {
+.pageLabel {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--muted);
 }
 
-.nextTitle {
+.pageTitle {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 0.4rem;
+  font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: 700;
   color: var(--text);
+}
+
+.next .pageTitle {
+  justify-content: flex-end;
 }

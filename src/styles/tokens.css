@@ -14,6 +14,7 @@
   --on-accent: #ffffff;
   --shadow: 0 1px 2px rgb(13 31 34 / 0.04), 0 8px 24px -12px rgb(13 31 34 / 0.12);
 
+  --font-display: 'Bricolage Grotesque', 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 

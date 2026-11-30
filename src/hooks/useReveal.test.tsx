@@ -56,4 +56,34 @@ describe('useReveal', () => {
     expect(el).toHaveClass('is-visible')
     expect(unobserve).toHaveBeenCalledWith(el)
   })
+
+  it('un-draws a doodle when it leaves the screen and draws it again when it returns', () => {
+    let callback: IntersectionObserverCallback = () => {}
+    const unobserve = vi.fn()
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(cb: IntersectionObserverCallback) {
+        callback = cb
+      }
+      observe() {}
+      disconnect() {}
+      unobserve = unobserve
+    })
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+    function Doodled() {
+      useReveal()
+      return <svg data-draw data-testid="doodle" />
+    }
+    render(<Doodled />)
+    const el = screen.getByTestId('doodle')
+    const fire = (isIntersecting: boolean) =>
+      callback([{ isIntersecting, target: el } as unknown as IntersectionObserverEntry], {} as IntersectionObserver)
+
+    fire(true)
+    expect(el).toHaveClass('is-visible')
+    fire(false)
+    expect(el).not.toHaveClass('is-visible')
+    fire(true)
+    expect(el).toHaveClass('is-visible')
+    expect(unobserve).not.toHaveBeenCalledWith(el)
+  })
 })

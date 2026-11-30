@@ -17,7 +17,7 @@ describe('GitHubRepos', () => {
   it('shows only the four featured repos, in order, with live language and stars', async () => {
     render(<GitHubRepos user="johannn07" fetchImpl={json(200, api)} />)
     expect(screen.getByRole('status')).toHaveTextContent('Loading live stats…')
-    expect(await screen.findByText('HTML')).toBeInTheDocument()
+    expect((await screen.findAllByText('HTML'))[0]).toBeInTheDocument()
     expect(titles()).toEqual(['Studdy', 'Know to Grow', 'ReelTime', 'Event QR Check-in'])
     expect(screen.queryByText('Not featured')).not.toBeInTheDocument()
 
@@ -49,6 +49,12 @@ describe('GitHubRepos', () => {
     render(<GitHubRepos user="johannn07" fetchImpl={stalled} timeoutMs={50} />)
     expect(await screen.findByText(/Couldn’t load live stats right now\./)).toBeInTheDocument()
     expect(titles()).toHaveLength(4)
+  })
+
+  it('runs the repo cards in a self-scrolling row', () => {
+    const { container } = render(<GitHubRepos user="johannn07" fetchImpl={json(200, [])} />)
+    expect(screen.getByRole('list', { name: 'GitHub repositories' })).toBeInTheDocument()
+    expect(container.querySelector('[data-autoscroll]')).not.toBeNull()
   })
 
   it('announces status politely', () => {

@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react'
 import { wrapOffset } from '../../lib/motion'
 import styles from './Ticker.module.css'
 
-const IDLE_SPEED = 0.45 // px per frame while the page is still
-const SCROLL_BOOST = 0.35 // extra px per frame for each px scrolled
+const IDLE_SPEED = 0.4 // px per frame while the page is still
+const SCROLL_BOOST = 0.06 // extra px per frame for each px scrolled (kept gentle)
+const MAX_SPEED = 3 // px per frame, however fast you scroll
 
 /**
  * A looping word band. It drifts slowly, speeds up with scroll speed, and flips
@@ -34,7 +35,7 @@ export function Ticker({ words, reverse = false }: { words: string[]; reverse?: 
       lastY = y
       if (dy !== 0) dir = dy > 0 ? 1 : -1
       boost = boost * 0.9 + Math.abs(dy) * SCROLL_BOOST // ease back to idle speed
-      offset = wrapOffset(offset - base * dir * (IDLE_SPEED + boost), tr.scrollWidth / 2)
+      offset = wrapOffset(offset - base * dir * Math.min(MAX_SPEED, IDLE_SPEED + boost), tr.scrollWidth / 2)
       tr.style.transform = `translate3d(${offset}px, 0, 0)`
       raf = visible ? requestAnimationFrame(tick) : 0
     }

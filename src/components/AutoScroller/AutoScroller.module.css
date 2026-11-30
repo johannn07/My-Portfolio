@@ -1,0 +1,26 @@
+.viewport {
+  --item-w: min(80vw, 22rem);
+  --item-gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.75rem 1.25rem;
+  margin-inline: calc(-1 * var(--gutter));
+  touch-action: pan-y; /* vertical page scroll stays native; horizontal swipes drive the row */
+  /* Soft fade at both edges so cards drift in and out. */
+  mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0 0 0 var(--gutter);
+  list-style: none;
+  will-change: transform;
+}
+
+.item {
+  flex: none;
+  width: var(--item-w);
+  padding-right: var(--item-gap); /* padding, not gap, so each copy has the same width */
+}

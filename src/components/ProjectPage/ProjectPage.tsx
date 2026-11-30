@@ -43,6 +43,7 @@ export function ProjectPage({ slug }: { slug: string }) {
   }
 
   const next = ordered[(index + 1) % ordered.length]
+  const prev = ordered[(index - 1 + ordered.length) % ordered.length]
   const liveLabel = p.liveLabel ?? 'Live Demo'
 
   return (
@@ -117,12 +118,20 @@ export function ProjectPage({ slug }: { slug: string }) {
       </div>
 
       {next && next.slug !== p.slug && (
-        <a href={projectPath(next.slug)} onClick={linkClick(projectPath(next.slug))} className={styles.next}>
-          <span className={styles.nextLabel}>Next project</span>
-          <span className={styles.nextTitle}>
-            {next.title} <FiArrowRight aria-hidden="true" />
-          </span>
-        </a>
+        <nav className={styles.pager} aria-label="More projects">
+          <a href={projectPath(prev.slug)} onClick={linkClick(projectPath(prev.slug))} className={`${styles.pageLink} ${styles.prev}`}>
+            <span className={styles.pageLabel}>Previous project</span>
+            <span className={styles.pageTitle}>
+              <FiArrowLeft aria-hidden="true" /> {prev.title}
+            </span>
+          </a>
+          <a href={projectPath(next.slug)} onClick={linkClick(projectPath(next.slug))} className={`${styles.pageLink} ${styles.next}`}>
+            <span className={styles.pageLabel}>Next project</span>
+            <span className={styles.pageTitle}>
+              {next.title} <FiArrowRight aria-hidden="true" />
+            </span>
+          </a>
+        </nav>
       )}
     </article>
   )

@@ -4,13 +4,12 @@ import { Projects } from './Projects'
 import { projects } from '../../content/projects'
 
 describe('Projects', () => {
-  it('lays the projects out in a scrollable row with arrow buttons', () => {
-    render(<Projects />)
+  it('shows the projects in a self-scrolling row with no manual controls', () => {
+    const { container } = render(<Projects />)
     const row = screen.getByRole('list', { name: 'Projects' })
     expect(within(row).getAllByRole('listitem')).toHaveLength(projects.length)
-    expect(row).toHaveAttribute('tabindex', '0')
-    expect(screen.getByRole('button', { name: 'Scroll projects left' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Scroll projects right' })).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    expect(container.querySelector('[data-autoscroll]')).not.toBeNull()
   })
 
   it('orders Chroma, LaunchUp, CookBook', () => {

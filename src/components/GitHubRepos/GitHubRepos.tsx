@@ -3,6 +3,7 @@ import { FiArrowUpRight, FiGithub, FiStar } from 'react-icons/fi'
 import { featuredRepos } from '../../content/github'
 import { fetchRepos, mergeFeatured, type GitHubRepo } from '../../lib/github'
 import { tiltFor } from '../../lib/motion'
+import { AutoScroller } from '../AutoScroller/AutoScroller'
 import { Section } from '../Section/Section'
 import styles from './GitHubRepos.module.css'
 
@@ -50,10 +51,14 @@ export function GitHubRepos({ user, fetchImpl, timeoutMs = 8000 }: Props) {
         )}
       </p>
 
-      <ul className={styles.grid}>
-        {cards.map((r, i) => (
-          <li
-            key={r.name}
+      <AutoScroller
+        label="GitHub repositories"
+        speed={0.3}
+        className={styles.row}
+        items={cards.map((r, i) => ({
+          key: r.name,
+          node: (
+          <div
             className={styles.card}
             data-reveal="sticker"
             style={{ '--i': i * 2, '--tilt': `${tiltFor(i + 3) / 2}deg` } as CSSProperties}
@@ -82,9 +87,10 @@ export function GitHubRepos({ user, fetchImpl, timeoutMs = 8000 }: Props) {
                 {r.name}
               </span>
             </p>
-          </li>
-        ))}
-      </ul>
+          </div>
+          ),
+        }))}
+      />
 
       <p className={styles.more}>
         <a href={profileUrl} target="_blank" rel="noopener noreferrer">

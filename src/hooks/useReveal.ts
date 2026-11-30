@@ -23,6 +23,11 @@ export function useReveal(): void {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
+          // Doodles replay: they un-draw when they leave the screen and draw again on return.
+          if (e.target.hasAttribute('data-draw')) {
+            e.target.classList.toggle('is-visible', e.isIntersecting)
+            continue
+          }
           if (!e.isIntersecting) continue
           e.target.classList.add('is-visible')
           io.unobserve(e.target)

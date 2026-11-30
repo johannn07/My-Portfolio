@@ -13,6 +13,8 @@
 
 .text {
   min-width: 0;
+  justify-self: stretch; /* a size container must not shrink to its content */
+  container-type: inline-size; /* lets the name size itself to this column */
 }
 
 .handle {
@@ -46,7 +48,9 @@
 
 .name {
   margin: 0;
-  font-size: var(--text-hero);
+  /* Always one line: shrinks with the column width, capped at the hero size. */
+  white-space: nowrap;
+  font-size: min(var(--text-hero), 8.2cqi);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -61,6 +65,8 @@
 
 .bio {
   max-width: 60ch;
+  text-align: justify;
+  hyphens: auto;
   margin: var(--space-4) 0 0;
   color: var(--muted);
   text-wrap: pretty;

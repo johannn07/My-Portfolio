@@ -46,7 +46,7 @@ export function ScrollSprite() {
       el.style.setProperty('--p', String(scrollProgress(y, doc.scrollHeight, window.innerHeight)))
       if (y !== lastY) el.dataset.dir = y > lastY ? 'right' : 'left'
 
-      const tops = [...document.querySelectorAll<HTMLElement>('main section[id]')].map(
+      const tops = [...document.querySelectorAll<HTMLElement>('main [data-anchor]')].map(
         (s) => s.getBoundingClientRect().top + y - window.innerHeight * 0.4,
       )
       const section = sectionIndexAt(y, tops)

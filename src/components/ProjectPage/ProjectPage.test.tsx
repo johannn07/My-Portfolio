@@ -36,6 +36,18 @@ describe('ProjectPage', () => {
     expect(screen.queryByRole('link', { name: /Live Demo/ })).not.toBeInTheDocument()
   })
 
+  it('has a previous-project link on the left and a next-project link on the right', () => {
+    render(<ProjectPage slug="launchup" />)
+    expect(screen.getByRole('link', { name: /Previous project.*Chroma/ })).toHaveAttribute(
+      'href',
+      '/My-Portfolio/projects/chroma',
+    )
+    expect(screen.getByRole('link', { name: /Next project.*CookBook/ })).toHaveAttribute(
+      'href',
+      '/My-Portfolio/projects/cookbook',
+    )
+  })
+
   it('handles an unknown project', () => {
     render(<ProjectPage slug="nope" />)
     expect(screen.getByRole('heading', { level: 1, name: 'Project not found' })).toBeInTheDocument()

@@ -15,6 +15,7 @@ import { profile } from './content/profile'
 import { techStack } from './content/techStack'
 import { useReveal } from './hooks/useReveal'
 import { useScrollToHash } from './hooks/useScrollToHash'
+import { useStickyStack } from './hooks/useStickyStack'
 import { useRoute } from './lib/router'
 
 // Words for the reversed band: the first few technologies of each tech-stack group.
@@ -23,6 +24,7 @@ const TECH_WORDS = techStack.flatMap((g) => g.items.slice(0, 3).map((t) => t.nam
 function Home() {
   // Runs each time Home mounts — on first load and when coming back from a project page.
   useScrollToHash()
+  useStickyStack()
   return (
     <>
       <Hero />

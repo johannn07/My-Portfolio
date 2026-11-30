@@ -1,26 +1,34 @@
 import { useEffect, useState } from 'react'
+import { sectionIndexAt } from '../lib/motion'
 
-/** Returns the id of the section currently nearest the top of the viewport. */
+/**
+ * Id of the section currently being read: the last section anchor that has
+ * scrolled above 40% of the viewport. Uses the anchors (not the sticky sections),
+ * so pinned sections don't confuse it.
+ */
 export function useActiveSection(ids: readonly string[]): string {
   const [active, setActive] = useState(ids[0] ?? '')
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return
-    const visible = new Map<string, number>()
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0)
-        const best = ids.find((id) => (visible.get(id) ?? 0) > 0)
-        if (best) setActive(best)
-      },
-      // A band across the upper-middle of the screen decides which section is "current".
-      { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.01] },
-    )
-    for (const id of ids) {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const anchors = ids.map((id) => document.getElementById(id))
+      const tops = anchors.map((a) => (a ? a.getBoundingClientRect().top + window.scrollY : Infinity))
+      const i = sectionIndexAt(window.scrollY + window.innerHeight * 0.4, tops)
+      if (i >= 0 && anchors[i]) setActive(ids[i])
     }
-    return () => observer.disconnect()
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [ids])
 
   return active
