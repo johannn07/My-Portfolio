@@ -1,0 +1,46 @@
+.doodle {
+  position: absolute;
+  max-width: none; /* the global svg max-width would squeeze overhanging doodles */
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* No vector-effect here: Chrome measures pathLength dashes wrongly with non-scaling-stroke. */
+.doodle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Only hidden once JS has opted in (useReveal adds .reveal-ready), so it's never lost. */
+:global(.reveal-ready) .doodle:not(:global(.is-visible)) path {
+  stroke-dashoffset: 1;
+}
+
+:global(.reveal-ready) .doodle path {
+  transition: stroke-dashoffset 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--draw-delay, 0ms) + var(--seg, 0) * 550ms);
+}
+
+.underline {
+  left: -2%;
+  bottom: -0.35em;
+  width: 104%;
+  height: 0.45em;
+}
+
+.circle {
+  left: -14%;
+  top: -40%;
+  width: 128%;
+  height: 180%;
+}
+
+.arrow {
+  width: 2.6rem;
+  height: 2.6rem;
+}

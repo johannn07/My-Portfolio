@@ -14,6 +14,8 @@ export const profile: Profile = {
     'platform and a Global Game Jam 2026 Cebu champion. Looking for a software, game development ' +
     'or QA internship starting January 2027.',
   location: 'Cebu, Philippines',
+  // Words for the scrolling band under the hero.
+  ticker: ['Full-stack Developer', 'Game Developer', 'GGJ 2026 Champion', 'DOST Scholar', 'Cebu, Philippines', 'Open to Internships'],
   photos: [
     { src: 'profile/me.webp', label: 'Me', alt: 'John Anthony in glasses, outdoors by a stone wall' },
     { src: 'profile/still-me.webp', label: 'Still Me', alt: 'John Anthony grinning in a close-up selfie' },

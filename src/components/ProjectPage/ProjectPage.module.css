@@ -71,6 +71,7 @@
 }
 
 .badge {
+  position: relative;
   padding: 0.25rem 0.7rem;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 999px;

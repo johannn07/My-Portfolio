@@ -3,6 +3,7 @@ import { profile } from '../../content/profile'
 import { about } from '../../content/about'
 import { asset } from '../../lib/asset'
 import { PhotoSwap } from '../PhotoSwap/PhotoSwap'
+import { Doodle } from '../Doodle/Doodle'
 import styles from './Hero.module.css'
 
 export function Hero() {
@@ -36,9 +37,12 @@ export function Hero() {
             <a href="#projects" className={styles.primary}>
               View Projects <FiArrowDown aria-hidden="true" />
             </a>
-            <a href={asset(resume.file)} download className={styles.secondary}>
-              <FiDownload aria-hidden="true" /> Download Résumé
-            </a>
+            <span className={styles.resumeWrap}>
+              <a href={asset(resume.file)} download className={styles.secondary}>
+                <FiDownload aria-hidden="true" /> Download Résumé
+              </a>
+              <Doodle kind="arrow" className={styles.resumeArrow} delay={900} />
+            </span>
           </div>
           <ul className={styles.links} aria-label="Elsewhere" data-intro="6">
             {profile.links.map(({ label, href, icon: Icon }) => (

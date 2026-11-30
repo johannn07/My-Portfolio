@@ -128,3 +128,33 @@ textarea {
     border-color 150ms ease,
     box-shadow 200ms ease;
 }
+
+/* Sticker slap: drops in big and tilted, bounces down to a small resting tilt.
+   Uses the individual `scale`/`rotate` properties so hover `transform`s still work. */
+[data-reveal='sticker'] {
+  rotate: var(--tilt, 0deg);
+}
+
+.reveal-ready [data-reveal='sticker']:not(.is-visible) {
+  opacity: 0;
+  transform: none;
+  scale: 1.35;
+  rotate: calc(var(--tilt, 0deg) * -4 - 6deg);
+}
+
+.reveal-ready [data-reveal='sticker'] {
+  transition:
+    opacity 220ms ease calc(var(--i, 0) * 45ms),
+    scale 560ms cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--i, 0) * 45ms),
+    rotate 560ms cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--i, 0) * 45ms),
+    transform 200ms var(--ease-out),
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Cards straighten up when you hover them. */
+[data-reveal='sticker']:hover {
+  rotate: 0deg;
+}

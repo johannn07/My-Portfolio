@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const SELECTOR = '[data-reveal]'
+const SELECTOR = '[data-reveal], [data-draw]'
 
 /**
  * Fades `[data-reveal]` elements in as they scroll into view (once each).

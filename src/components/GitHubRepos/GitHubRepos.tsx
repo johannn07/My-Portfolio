@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { FiArrowUpRight, FiGithub, FiStar } from 'react-icons/fi'
 import { featuredRepos } from '../../content/github'
 import { fetchRepos, mergeFeatured, type GitHubRepo } from '../../lib/github'
+import { tiltFor } from '../../lib/motion'
 import { Section } from '../Section/Section'
 import styles from './GitHubRepos.module.css'
 
@@ -50,8 +51,13 @@ export function GitHubRepos({ user, fetchImpl, timeoutMs = 8000 }: Props) {
       </p>
 
       <ul className={styles.grid}>
-        {cards.map((r) => (
-          <li key={r.name} className={styles.card} data-reveal>
+        {cards.map((r, i) => (
+          <li
+            key={r.name}
+            className={styles.card}
+            data-reveal="sticker"
+            style={{ '--i': i * 2, '--tilt': `${tiltFor(i + 3) / 2}deg` } as CSSProperties}
+          >
             <a href={r.url} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
               <h3 className={styles.name}>
                 <FiGithub aria-hidden="true" />

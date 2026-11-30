@@ -10,6 +10,7 @@ export type Profile = {
   roles: string[]
   bio: string
   location: string
+  ticker: string[]
   photos: Photo[]
   links: ProfileLink[]
 }

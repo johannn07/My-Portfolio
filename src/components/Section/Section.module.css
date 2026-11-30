@@ -1,6 +1,8 @@
 .section {
   padding-block: var(--space-section);
   border-top: 1px solid var(--border);
+  /* Entrance animations (e.g. sticker cards scaling in) must never widen the page. */
+  overflow-x: clip;
 }
 
 .inner {
@@ -22,6 +24,11 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.titleText {
+  position: relative;
+  display: inline-block;
 }
 
 .intro {

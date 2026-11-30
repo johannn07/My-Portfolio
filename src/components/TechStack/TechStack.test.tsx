@@ -13,4 +13,13 @@ describe('TechStack', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(total)
     for (const svg of container.querySelectorAll('svg')) expect(svg).toHaveAttribute('aria-hidden', 'true')
   })
+
+  it('slaps each chip in like a sticker with a small tilt', () => {
+    render(<TechStack />)
+    for (const li of screen.getAllByRole('listitem')) {
+      expect(li).toHaveAttribute('data-reveal', 'sticker')
+      const tilt = parseFloat(li.style.getPropertyValue('--tilt'))
+      expect(Math.abs(tilt)).toBeLessThanOrEqual(2)
+    }
+  })
 })

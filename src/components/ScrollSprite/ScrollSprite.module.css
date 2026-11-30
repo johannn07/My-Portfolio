@@ -1,0 +1,101 @@
+/* Sits on the header's bottom edge; the runner stands on the progress bar. */
+.track {
+  --p: 0;
+  --size: 22px;
+  --sprite-ink: var(--text);
+  position: fixed;
+  top: calc(var(--header-h) - 2px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  height: 2px;
+  pointer-events: none;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+}
+
+.runner {
+  position: absolute;
+  bottom: 2px;
+  left: calc(var(--p) * (100% - var(--size)));
+  width: var(--size);
+  height: var(--size);
+}
+
+.sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 120ms steps(2);
+}
+
+/* Face the scroll direction. */
+.track[data-dir='left'] .sprite {
+  transform: scaleX(-1);
+}
+
+/* Frames: standing = runA; running alternates A/B; a hop shows the jump frame. */
+.runB,
+.jump {
+  visibility: hidden;
+}
+
+.track[data-running='true'] .runA {
+  animation: frame-a 220ms steps(1) infinite;
+}
+
+.track[data-running='true'] .runB {
+  animation: frame-b 220ms steps(1) infinite;
+}
+
+@keyframes frame-a {
+  50% {
+    visibility: hidden;
+  }
+}
+
+@keyframes frame-b {
+  0% {
+    visibility: hidden;
+  }
+  50% {
+    visibility: visible;
+  }
+}
+
+.track[data-jump='true'] .runner {
+  animation: hop 420ms cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+.track[data-jump='true'] .runA,
+.track[data-jump='true'] .runB {
+  visibility: hidden;
+  animation: none;
+}
+
+.track[data-jump='true'] .jump {
+  visibility: visible;
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { SECTIONS, type SectionId } from './sections'
+import { Doodle } from '../Doodle/Doodle'
 import styles from './Section.module.css'
 
 type Props = { id: SectionId; title?: string; intro?: ReactNode; children: ReactNode }
@@ -16,7 +17,10 @@ export function Section({ id, title, intro, children }: Props) {
           {String(index + 1).padStart(2, '0')} · {label}
         </p>
         <h2 id={headingId} className={styles.title}>
-          {title ?? label}
+          <span className={styles.titleText}>
+            {title ?? label}
+            <Doodle kind="underline" delay={250} />
+          </span>
         </h2>
         {intro && <p className={styles.intro}>{intro}</p>}
         {children}

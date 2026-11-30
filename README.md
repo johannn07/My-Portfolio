@@ -20,7 +20,7 @@ Personal portfolio of **John Anthony S. Besañez (johannn)**, a full-stack and g
 | Smooth navigation | Sticky header, smooth scrolling, active-section highlight (`useActiveSection`) |
 | **Bonus:** dark mode that remembers your choice | `ThemeToggle` + `useTheme`, saved in `localStorage`, no flash on load |
 | **Bonus:** GitHub repos from the GitHub API | `src/components/GitHubRepos` — hand-picked repos (`src/content/github.ts`) with live language and star counts; still renders if the API is rate-limited or offline |
-| **Bonus:** animations | Hero intro, scroll fade-ins (`useReveal`), hover effects — all respect *reduced motion* |
+| **Bonus:** animations | Pixel-sprite scroll progress bar (`ScrollSprite`), scroll-speed ticker bands (`Ticker`), self-drawing doodles (`Doodle`), sticker-slap reveals, photo circle-reveal swap, scroll fade-ins and hover effects — all respect *reduced motion* |
 | **Bonus:** deployed online | GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) |
 | Extra: About, Tech Stack, résumé & CV downloads | `src/components/About`, `src/components/TechStack`, files in `public/files/` |
 

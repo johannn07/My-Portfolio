@@ -5,6 +5,7 @@ import { profile } from '../../content/profile'
 import { projectMedia, sortProjects } from '../../lib/content'
 import { homeHref, linkClick, projectPath } from '../../lib/router'
 import { MediaCarousel } from '../MediaCarousel/MediaCarousel'
+import { Doodle } from '../Doodle/Doodle'
 import styles from './ProjectPage.module.css'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -55,10 +56,11 @@ export function ProjectPage({ slug }: { slug: string }) {
         <h1 className={styles.title}>{p.title}</h1>
         {p.badges && p.badges.length > 0 && (
           <ul className={styles.badges} aria-label="Awards">
-            {p.badges.map((b) => (
+            {p.badges.map((b, i) => (
               <li key={b} className={styles.badge}>
                 <span aria-hidden="true">🏆 </span>
                 <span>{b}</span>
+                {i === 0 && <Doodle kind="circle" delay={500} />}
               </li>
             ))}
           </ul>

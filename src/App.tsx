@@ -9,9 +9,16 @@ import { GitHubRepos } from './components/GitHubRepos/GitHubRepos'
 import { ContactForm } from './components/ContactForm/ContactForm'
 import { ProjectPage } from './components/ProjectPage/ProjectPage'
 import { ToastProvider } from './components/Toast/Toast'
+import { ScrollSprite } from './components/ScrollSprite/ScrollSprite'
+import { Ticker } from './components/Ticker/Ticker'
+import { profile } from './content/profile'
+import { techStack } from './content/techStack'
 import { useReveal } from './hooks/useReveal'
 import { useScrollToHash } from './hooks/useScrollToHash'
 import { useRoute } from './lib/router'
+
+// Words for the reversed band: the first few technologies of each tech-stack group.
+const TECH_WORDS = techStack.flatMap((g) => g.items.slice(0, 3).map((t) => t.name))
 
 function Home() {
   // Runs each time Home mounts — on first load and when coming back from a project page.
@@ -19,8 +26,10 @@ function Home() {
   return (
     <>
       <Hero />
+      <Ticker words={profile.ticker} />
       <About />
       <TechStack />
+      <Ticker words={TECH_WORDS} reverse />
       <Projects />
       <GitHubRepos user="johannn07" />
       <ContactForm />
@@ -38,6 +47,7 @@ export default function App() {
       </a>
       {/* Remount per page so the active-section tracking re-attaches to the home sections. */}
       <Header key={route.name} onHome={route.name === 'home'} actions={<ThemeToggle />} />
+      <ScrollSprite />
       <main id="main" tabIndex={-1}>
         {route.name === 'project' ? <ProjectPage key={route.slug} slug={route.slug} /> : <Home />}
       </main>
