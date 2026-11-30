@@ -24,7 +24,7 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className={styles.roles} data-intro="4">
-            {profile.roles.join(' · ')}
+            {profile.roles.join(' · ')}
           </p>
           <p className={styles.bio} data-intro="5">
             {profile.bio}

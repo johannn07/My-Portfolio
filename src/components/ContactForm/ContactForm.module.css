@@ -57,7 +57,8 @@ textarea.input {
 }
 
 .input::placeholder {
-  color: color-mix(in srgb, var(--muted) 70%, transparent);
+  color: var(--muted);
+  opacity: 1;
 }
 
 .input:hover {
