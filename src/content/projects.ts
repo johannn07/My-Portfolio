@@ -59,6 +59,5 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/johannn07/IT342_G5_Besanez_CookBook',
     notice: 'Live demo paused — its Supabase backend is currently paused.',
     year: 2026,
-    featured: true,
   },
 ]

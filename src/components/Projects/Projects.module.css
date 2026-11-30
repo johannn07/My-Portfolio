@@ -40,6 +40,10 @@
     border-right: 1px solid var(--border);
   }
 
+  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) img {
+    object-position: center;
+  }
+
   .grid:not([data-many='true']) > :first-child:nth-last-child(odd) > :last-child {
     flex: 1;
   }

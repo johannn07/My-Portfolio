@@ -15,8 +15,7 @@ export function Hero() {
         </div>
         <div className={styles.text}>
           <p className={styles.handle} data-intro="2">
-            <span aria-hidden="true">@</span>
-            {profile.handle}
+            <span>@{profile.handle}</span>
             <span className={styles.status}>
               <span className={styles.dot} aria-hidden="true" /> Open to internships · Jan 2027
             </span>

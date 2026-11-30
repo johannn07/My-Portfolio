@@ -4,6 +4,7 @@ import { Hero } from './components/Hero/Hero'
 import { ThemeToggle } from './components/ThemeToggle/ThemeToggle'
 import { TechStack } from './components/TechStack/TechStack'
 import { Projects } from './components/Projects/Projects'
+import { About } from './components/About/About'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
       <Header actions={<ThemeToggle />} />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <About />
         <TechStack />
         <Projects />
       </main>
