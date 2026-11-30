@@ -1,0 +1,46 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* With an odd count, the first (featured) project spans the full row. */
+  .grid > :first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .grid[data-many='true'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid[data-many='true'] > :first-child:nth-last-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* Full-row featured card: image beside text on wide screens. */
+@media (min-width: 56rem) {
+  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) {
+    flex-direction: row;
+  }
+
+  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) > :first-child {
+    flex: 1.15;
+    aspect-ratio: auto;
+    min-height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) > :last-child {
+    flex: 1;
+  }
+}
