@@ -13,3 +13,41 @@ export type Profile = {
   photos: Photo[]
   links: ProfileLink[]
 }
+
+export type TechItem = { name: string; icon?: IconType }
+export type TechGroup = { group: string; items: TechItem[] }
+
+export type Project = {
+  slug: string
+  title: string
+  role: string
+  /** Where/why it was built, e.g. "Capstone project" or "Global Game Jam 2026 – Cebu". */
+  context: string
+  summary: string
+  highlights: string[]
+  badges?: string[]
+  /** Must match names in techStack.ts (enforced by tests). */
+  tech: string[]
+  /** Paths under public/. images[0] is the card cover. */
+  images: string[]
+  liveUrl?: string
+  liveLabel?: 'Live demo' | 'Play'
+  repoUrl?: string
+  /** Shown as a muted note on the card, e.g. when a demo is offline. */
+  notice?: string
+  year: number
+  featured?: boolean
+}
+
+export type Job = { title: string; org: string; period: string; points: string[] }
+export type School = { name: string; program: string; period: string; notes?: string[] }
+/** `date` is 'YYYY-MM'. */
+export type Cert = { name: string; issuer: string; date: string }
+export type Download = { label: string; note: string; file: string }
+
+export type About = {
+  experience: Job[]
+  education: School[]
+  certifications: Cert[]
+  downloads: Download[]
+}
