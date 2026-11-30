@@ -27,3 +27,5 @@ dist-ssr
 assets-staging/
 .superpowers/
 *.zip
+.playwright-mcp/
+.claude/launch.json
