@@ -1,0 +1,26 @@
+import type { ReactNode } from 'react'
+import { SECTIONS, type SectionId } from './sections'
+import styles from './Section.module.css'
+
+type Props = { id: SectionId; title?: string; intro?: ReactNode; children: ReactNode }
+
+/** A numbered page section: mono label `02 · About`, an h2 heading, optional intro line. */
+export function Section({ id, title, intro, children }: Props) {
+  const index = SECTIONS.findIndex((s) => s.id === id)
+  const label = SECTIONS[index].label
+  const headingId = `${id}-heading`
+  return (
+    <section id={id} aria-labelledby={headingId} className={styles.section}>
+      <div className={styles.inner}>
+        <p className={styles.label} aria-hidden="true">
+          {String(index + 1).padStart(2, '0')} · {label}
+        </p>
+        <h2 id={headingId} className={styles.title}>
+          {title ?? label}
+        </h2>
+        {intro && <p className={styles.intro}>{intro}</p>}
+        {children}
+      </div>
+    </section>
+  )
+}
