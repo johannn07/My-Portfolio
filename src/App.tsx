@@ -8,8 +8,10 @@ import { Projects } from './components/Projects/Projects'
 import { GitHubRepos } from './components/GitHubRepos/GitHubRepos'
 import { ContactForm } from './components/ContactForm/ContactForm'
 import { ToastProvider } from './components/Toast/Toast'
+import { useReveal } from './hooks/useReveal'
 
 export default function App() {
+  useReveal()
   return (
     <ToastProvider>
       <a href="#main" className="skip-link">
