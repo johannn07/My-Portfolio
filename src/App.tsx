@@ -5,6 +5,7 @@ import { ThemeToggle } from './components/ThemeToggle/ThemeToggle'
 import { TechStack } from './components/TechStack/TechStack'
 import { Projects } from './components/Projects/Projects'
 import { About } from './components/About/About'
+import { GitHubRepos } from './components/GitHubRepos/GitHubRepos'
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <About />
         <TechStack />
         <Projects />
+        <GitHubRepos user="johannn07" />
       </main>
       <Footer />
     </>
