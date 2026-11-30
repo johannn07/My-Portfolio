@@ -53,7 +53,7 @@ export function ContactForm() {
     ) : null
 
   return (
-    <Section id="contact" title="Let's talk" intro="Have an internship opening, a project, or just want to say hi? Send a message.">
+    <Section id="contact" title="Let’s Talk" intro="Have an internship opening, a project, or just want to say hi? Send a message.">
       <div className={styles.layout}>
         <form className={styles.form} onSubmit={onSubmit} noValidate data-reveal>
           <div className={styles.row}>
@@ -101,18 +101,18 @@ export function ContactForm() {
               }}
               rows={5}
               autoComplete="off"
-              placeholder="Hi John, I'd love to chat about…"
+              placeholder="Hi John, I’d love to chat about…"
             />
             {errorFor('message')}
           </div>
           <button type="submit" className={styles.submit}>
-            <FiSend aria-hidden="true" /> Send message
+            <FiSend aria-hidden="true" /> Send Message
           </button>
         </form>
 
         <aside className={styles.direct} aria-labelledby="direct-heading" data-reveal>
           <h3 id="direct-heading" className={styles.directTitle}>
-            Or reach me directly
+            Or Reach Me Directly
           </h3>
           <ul className={styles.directList}>
             {profile.links.map(({ label, href, icon: Icon, display }) => (

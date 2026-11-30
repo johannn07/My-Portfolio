@@ -31,7 +31,7 @@ export type Project = {
   /** Paths under public/. images[0] is the card cover. */
   images: string[]
   liveUrl?: string
-  liveLabel?: 'Live demo' | 'Play'
+  liveLabel?: 'Live Demo' | 'Play'
   repoUrl?: string
   /** Shown as a muted note on the card, e.g. when a demo is offline. */
   notice?: string

@@ -16,7 +16,7 @@ export const projects: Project[] = [
       'Built enemy AI behavior and connected levels for seamless progression.',
       'Implemented game state management, including player stats.',
     ],
-    badges: ['Champion', "People's Choice"],
+    badges: ['Champion', 'People’s Choice'],
     tech: ['Godot', 'GDScript'],
     images: [1, 2, 3, 4, 5, 6].map((n) => `projects/chroma-${n}.webp`),
     liveUrl: 'https://xienshane.itch.io/chroma',

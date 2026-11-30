@@ -12,7 +12,7 @@ export const about: About = {
       points: [
         'Audited a client e-commerce website and documented 12 issues ranked by severity (P0–P3) in a QA report — including an exposed API key, layout and header defects, inconsistent brand assets and login-screen UX problems.',
         'Used AI and prompt engineering for daily tasks and web inventory automation.',
-        "Managed social media engagement for the company's e-commerce brand.",
+        'Managed social media engagement for the company’s e-commerce brand.',
       ],
     },
   ],

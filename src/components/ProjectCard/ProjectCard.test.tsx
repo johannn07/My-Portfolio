@@ -34,7 +34,7 @@ describe('ProjectCard', () => {
     expect(img).toHaveAttribute('height')
     expect(img.getAttribute('src')).toBe('/My-Portfolio/projects/demo-1.webp')
 
-    for (const name of [/Live demo/, /Source code/]) {
+    for (const name of [/Live Demo/, /Source Code/]) {
       const link = screen.getByRole('link', { name })
       expect(link).toHaveAttribute('target', '_blank')
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
@@ -49,7 +49,7 @@ describe('ProjectCard', () => {
 
   it('omits the live link when there is no liveUrl and shows a notice', () => {
     render(<ProjectCard project={{ ...base, liveUrl: undefined, notice: 'Demo paused.' }} />)
-    expect(screen.queryByRole('link', { name: /Live demo/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Live Demo/ })).not.toBeInTheDocument()
     expect(screen.getByText('Demo paused.')).toBeInTheDocument()
   })
 })

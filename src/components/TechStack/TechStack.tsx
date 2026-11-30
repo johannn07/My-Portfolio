@@ -4,7 +4,7 @@ import styles from './TechStack.module.css'
 
 export function TechStack() {
   return (
-    <Section id="stack" intro="The languages, frameworks and tools I've shipped real projects with.">
+    <Section id="stack" intro="The languages, frameworks and tools I’ve shipped real projects with.">
       <div className={styles.grid}>
         {techStack.map((g) => (
           <div key={g.group} className={styles.group} data-reveal>

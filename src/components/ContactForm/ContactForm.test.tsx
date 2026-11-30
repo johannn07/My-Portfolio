@@ -17,7 +17,7 @@ const setup = () => {
 describe('ContactForm', () => {
   it('shows inline errors on an empty submit and focuses the first invalid field', async () => {
     const user = setup()
-    await user.click(screen.getByRole('button', { name: /Send message/ }))
+    await user.click(screen.getByRole('button', { name: /Send Message/ }))
 
     const name = screen.getByLabelText('Name')
     expect(name).toHaveAttribute('aria-invalid', 'true')
@@ -35,7 +35,7 @@ describe('ContactForm', () => {
     await user.type(screen.getByLabelText('Name'), 'Ana')
     await user.type(screen.getByLabelText('Email'), 'ana@example.com')
     await user.type(screen.getByLabelText('Message'), 'Hello there, nice site!')
-    await user.click(screen.getByRole('button', { name: /Send message/ }))
+    await user.click(screen.getByRole('button', { name: /Send Message/ }))
 
     expect(await screen.findByText('Thanks, Ana! Your message was sent.')).toBeInTheDocument()
     expect(screen.getByLabelText('Name')).toHaveValue('')

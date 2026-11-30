@@ -28,8 +28,8 @@ describe('GitHubRepos', () => {
 
   it('shows a fallback with a profile link when the API fails', async () => {
     render(<GitHubRepos user="johannn07" fetchImpl={json(403, { message: 'rate limit' })} />)
-    expect(await screen.findByText("Couldn't load repositories right now.")).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /View my GitHub profile/ })).toHaveAttribute(
+    expect(await screen.findByText("Couldn’t load repositories right now.")).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /View My GitHub Profile/ })).toHaveAttribute(
       'href',
       'https://github.com/johannn07',
     )

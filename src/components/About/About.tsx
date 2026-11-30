@@ -6,15 +6,15 @@ import { sortCerts } from '../../lib/content'
 import { Section } from '../Section/Section'
 import styles from './About.module.css'
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const MONTH_FMT = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' })
 const formatMonth = (ym: string) => {
   const [y, m] = ym.split('-').map(Number)
-  return `${MONTHS[m - 1]} ${y}`
+  return MONTH_FMT.format(new Date(y, m - 1, 1))
 }
 
 export function About() {
   return (
-    <Section id="about" title="About me" intro="Experience, education and the certifications I've earned along the way.">
+    <Section id="about" title="About Me" intro="Experience, education and the certifications I’ve earned along the way.">
       <div className={styles.layout}>
         <div className={styles.column}>
           <div className={styles.block} data-reveal>

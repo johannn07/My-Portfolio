@@ -20,7 +20,7 @@ export function Header({ actions }: { actions?: ReactNode }) {
   return (
     <header className={styles.header}>
       <div className={styles.bar}>
-        <a href="#home" className={styles.brand}>
+        <a href="#home" className={styles.brand} translate="no">
           <span aria-hidden="true" className={styles.prompt}>~/</span>johannn
         </a>
         <nav id="site-nav" aria-label="Primary" className={styles.nav} data-open={open}>

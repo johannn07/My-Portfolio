@@ -6,7 +6,7 @@ import styles from './ProjectCard.module.css'
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 export function ProjectCard({ project: p }: { project: Project }) {
-  const liveLabel = p.liveLabel ?? 'Live demo'
+  const liveLabel = p.liveLabel ?? 'Live Demo'
   const techId = `${p.slug}-tech`
   return (
     <article className={styles.card} data-reveal>
@@ -69,7 +69,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
           )}
           {p.repoUrl && (
             <a href={p.repoUrl} className={styles.secondary} {...external}>
-              <FiGithub aria-hidden="true" /> Source code
+              <FiGithub aria-hidden="true" /> Source Code
             </a>
           )}
         </div>

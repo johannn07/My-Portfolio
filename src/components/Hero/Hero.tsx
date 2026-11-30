@@ -15,12 +15,12 @@ export function Hero() {
         </div>
         <div className={styles.text}>
           <p className={styles.handle} data-intro="2">
-            <span>@{profile.handle}</span>
+            <span translate="no">@{profile.handle}</span>
             <span className={styles.status}>
               <span className={styles.dot} aria-hidden="true" /> Open to internships · Jan 2027
             </span>
           </p>
-          <h1 id="home-heading" className={styles.name} data-intro="3">
+          <h1 id="home-heading" className={styles.name} data-intro="3" translate="no">
             {profile.name}
           </h1>
           <p className={styles.roles} data-intro="4">
@@ -34,10 +34,10 @@ export function Hero() {
           </p>
           <div className={styles.actions} data-intro="6">
             <a href="#projects" className={styles.primary}>
-              View projects <FiArrowDown aria-hidden="true" />
+              View Projects <FiArrowDown aria-hidden="true" />
             </a>
             <a href={asset(resume.file)} download className={styles.secondary}>
-              <FiDownload aria-hidden="true" /> Download résumé
+              <FiDownload aria-hidden="true" /> Download Résumé
             </a>
           </div>
           <ul className={styles.links} aria-label="Elsewhere" data-intro="6">

@@ -33,7 +33,7 @@ export function GitHubRepos({ user, fetchImpl }: Props) {
     state.kind === 'loading'
       ? 'Loading repositories…'
       : state.kind === 'error'
-        ? "Couldn't load repositories right now."
+        ? "Couldn’t load repositories right now."
         : state.repos.length === 0
           ? 'No other public repositories yet.'
           : ''
@@ -46,7 +46,7 @@ export function GitHubRepos({ user, fetchImpl }: Props) {
           <>
             {' '}
             <a href={profileUrl} target="_blank" rel="noopener noreferrer">
-              View my GitHub profile <FiArrowUpRight aria-hidden="true" />
+              View My GitHub Profile <FiArrowUpRight aria-hidden="true" />
             </a>
           </>
         )}
@@ -77,8 +77,9 @@ export function GitHubRepos({ user, fetchImpl }: Props) {
                     <span className={styles.langDot} aria-hidden="true" /> {r.language}
                   </span>
                 )}
-                <span aria-label={`${r.stars} stars`}>
+                <span>
                   <FiStar aria-hidden="true" /> {r.stars}
+                  <span className="visually-hidden"> stars</span>
                 </span>
               </p>
             </li>
@@ -88,7 +89,7 @@ export function GitHubRepos({ user, fetchImpl }: Props) {
 
       <p className={styles.more}>
         <a href={profileUrl} target="_blank" rel="noopener noreferrer">
-          All repositories on GitHub <FiArrowUpRight aria-hidden="true" />
+          All Repositories on GitHub <FiArrowUpRight aria-hidden="true" />
         </a>
       </p>
     </Section>

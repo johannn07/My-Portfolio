@@ -7,7 +7,7 @@ import styles from './Projects.module.css'
 export function Projects() {
   const list = sortProjects(projects)
   return (
-    <Section id="projects" intro="Things I've built — from a 48-hour game jam win to a full-stack AI platform.">
+    <Section id="projects" intro="Things I’ve built — from a 48-hour game jam win to a full-stack AI platform.">
       <div className={styles.grid} data-many={list.length > 4}>
         {list.map((p) => (
           <ProjectCard key={p.slug} project={p} />
