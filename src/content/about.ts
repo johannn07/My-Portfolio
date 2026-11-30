@@ -28,6 +28,11 @@ export const about: About = {
       program: 'Senior High School · STEM',
       period: '2021 – 2023',
     },
+    {
+      name: 'Abellana National School',
+      program: 'Junior High School',
+      period: '2017 – 2021',
+    },
   ],
   certifications: [
     { name: 'AWS Academy Graduate – Generative AI', issuer: 'AWS', date: '2026-11' },

@@ -1,14 +1,21 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { SECTIONS } from '../Section/sections'
 import { useActiveSection } from '../../hooks/useActiveSection'
+import { homeHref, linkClick } from '../../lib/router'
 import styles from './Header.module.css'
 
 const IDS = SECTIONS.map((s) => s.id)
 
 /** Sticky top bar: handle, section links, and a slot for the theme toggle. */
-export function Header({ actions }: { actions?: ReactNode }) {
+export function Header({ actions, onHome = true }: { actions?: ReactNode; onHome?: boolean }) {
   const [open, setOpen] = useState(false)
   const active = useActiveSection(IDS)
+  // On the home page section links are plain in-page anchors; from a project page
+  // they navigate back home (in-app) and then scroll to the section.
+  const go = (href: string) => (e: Parameters<ReturnType<typeof linkClick>>[0]) => {
+    setOpen(false)
+    if (!onHome) linkClick(href)(e)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -20,7 +27,7 @@ export function Header({ actions }: { actions?: ReactNode }) {
   return (
     <header className={styles.header}>
       <div className={styles.bar}>
-        <a href="#home" className={styles.brand} translate="no">
+        <a href={homeHref('home')} onClick={go(homeHref('home'))} className={styles.brand} translate="no">
           <span aria-hidden="true" className={styles.prompt}>~/</span>johannn
         </a>
         <nav id="site-nav" aria-label="Primary" className={styles.nav} data-open={open}>
@@ -28,10 +35,10 @@ export function Header({ actions }: { actions?: ReactNode }) {
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a
-                  href={`#${s.id}`}
+                  href={homeHref(s.id)}
                   className={styles.link}
-                  aria-current={active === s.id ? 'true' : undefined}
-                  onClick={() => setOpen(false)}
+                  aria-current={onHome && active === s.id ? 'true' : undefined}
+                  onClick={go(homeHref(s.id))}
                 >
                   {s.label}
                 </a>

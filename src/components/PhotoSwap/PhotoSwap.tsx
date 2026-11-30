@@ -7,12 +7,14 @@ import styles from './PhotoSwap.module.css'
 
 /** Profile photo that cycles through `photos` on click, with a playful caption. */
 export function PhotoSwap({ photos }: { photos: Photo[] }) {
-  const [index, setIndex] = useState(0)
+  const [{ index, prev }, setView] = useState<{ index: number; prev: number | null }>({ index: 0, prev: null })
   const current = photos[index]
   const next = photos[nextPhotoIndex(index, photos.length)]
+  const swap = () => setView(({ index: i }) => ({ index: nextPhotoIndex(i, photos.length), prev: i }))
 
-  // All photos stay mounted (so the swap is instant and can crossfade);
-  // only the current one is exposed to assistive tech.
+  // All photos stay mounted so a swap is instant: the new one opens as a growing
+  // circle on top while the previous one sinks back underneath.
+  // Only the current photo is exposed to assistive tech.
   const frame = (
     <span className={styles.frame}>
       {photos.map((p, i) => (
@@ -24,7 +26,7 @@ export function PhotoSwap({ photos }: { photos: Photo[] }) {
           width={600}
           height={600}
           className={styles.photo}
-          data-active={i === index}
+          data-state={i === index ? (prev === null ? 'current' : 'entering') : i === prev ? 'leaving' : 'hidden'}
           fetchPriority={i === 0 ? 'high' : 'low'}
         />
       ))}
@@ -44,7 +46,7 @@ export function PhotoSwap({ photos }: { photos: Photo[] }) {
       <button
         type="button"
         className={styles.button}
-        onClick={() => setIndex((i) => nextPhotoIndex(i, photos.length))}
+        onClick={swap}
         aria-label={`Show next photo: ${next.label}`}
       >
         {frame}

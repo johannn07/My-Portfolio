@@ -19,6 +19,7 @@ export const projects: Project[] = [
     badges: ['Champion', 'People’s Choice'],
     tech: ['Godot', 'GDScript'],
     images: [1, 2, 3, 4, 5, 6].map((n) => `projects/chroma-${n}.webp`),
+    video: 'projects/chroma-trailer.mp4',
     liveUrl: 'https://xienshane.itch.io/chroma',
     liveLabel: 'Play',
     repoUrl: 'https://github.com/johannn07/Chroma',

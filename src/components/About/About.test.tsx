@@ -9,6 +9,16 @@ describe('About', () => {
     expect(screen.getByText(/Ollopa Corporation/)).toBeInTheDocument()
     expect(screen.getByText('Cebu Institute of Technology – University')).toBeInTheDocument()
     expect(screen.getByText('Asian College of Technology – Main Campus')).toBeInTheDocument()
+    expect(screen.getByText('Abellana National School')).toBeInTheDocument()
+    expect(screen.getByText(/Junior High School/)).toBeInTheDocument()
+  })
+
+  it('gives each of the four cards a keyboard-scrollable body', () => {
+    render(<About />)
+    for (const name of ['Experience', 'Education', 'Résumé & CV', 'Certifications']) {
+      const region = screen.getByRole('region', { name })
+      expect(region).toHaveAttribute('tabindex', '0')
+    }
   })
 
   it('lists certifications newest first', () => {

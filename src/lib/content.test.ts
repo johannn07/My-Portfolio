@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findMissingTech, sortCerts, sortProjects } from './content'
+import { findMissingTech, projectMedia, sortCerts, sortProjects } from './content'
 import type { Cert, Project } from '../content/types'
 
 const p = (over: Partial<Project>): Project => ({
@@ -35,6 +35,16 @@ describe('sortCerts', () => {
       { name: 'Older', issuer: 'i', date: '2024-05' },
     ]
     expect(sortCerts(certs).map((c) => c.name)).toEqual(['New', 'Old', 'Older'])
+  })
+})
+
+describe('projectMedia', () => {
+  it('puts the video first, then the images', () => {
+    expect(projectMedia(p({ title: 'X', images: ['a.webp', 'b.webp'], video: 'v.mp4' }))).toEqual([
+      { kind: 'video', src: 'v.mp4', poster: 'a.webp', label: 'X trailer' },
+      { kind: 'image', src: 'a.webp', label: 'X screenshot 1' },
+      { kind: 'image', src: 'b.webp', label: 'X screenshot 2' },
+    ])
   })
 })
 

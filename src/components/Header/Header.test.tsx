@@ -10,7 +10,7 @@ describe('Header', () => {
     expect(screen.getByText('johannn')).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: /primary/i })
     const links = within(nav).getAllByRole('link')
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(SECTIONS.map((s) => `#${s.id}`))
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(SECTIONS.map((s) => `/My-Portfolio/#${s.id}`))
   })
 
   it('menu button toggles aria-expanded and a link click closes the menu', async () => {

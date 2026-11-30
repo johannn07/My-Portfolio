@@ -1,45 +1,40 @@
 import { describe, expect, it } from 'vitest'
-import { fetchRepos, repoNameFromUrl, toRepoCards, type GitHubRepo } from './github'
+import { fetchRepos, mergeFeatured, type GitHubRepo } from './github'
 
-const repo = (name: string, pushed: string, over: Partial<GitHubRepo> = {}): GitHubRepo => ({
+const repo = (name: string, over: Partial<GitHubRepo> = {}): GitHubRepo => ({
   name,
   description: `${name} desc`,
   language: 'TypeScript',
   stargazers_count: 0,
   html_url: `https://github.com/u/${name}`,
-  pushed_at: pushed,
+  pushed_at: '2026-01-01',
   fork: false,
   ...over,
 })
 
-describe('toRepoCards', () => {
-  it('drops forks and excluded names, sorts newest first, keeps the limit', () => {
-    const api = [
-      repo('forked', '2026-12-01', { fork: true }),
-      repo('My-Portfolio', '2026-11-30'),
-      repo('launchup', '2026-11-29'),
-      ...Array.from({ length: 8 }, (_, i) => repo(`r${i}`, `2026-0${i + 1}-01`)),
-    ]
-    const cards = toRepoCards(api, { exclude: ['my-portfolio', 'LaunchUp'] })
-    expect(cards.map((c) => c.name)).toEqual(['r7', 'r6', 'r5', 'r4', 'r3', 'r2'])
+describe('mergeFeatured', () => {
+  const featured = [
+    { name: 'studdy-system', title: 'Studdy', description: 'Tutoring platform' },
+    { name: 'ReelTime' },
+  ]
+
+  it('keeps the featured order and enriches from the API (forks allowed, case-insensitive)', () => {
+    const cards = mergeFeatured('u', featured, [
+      repo('reeltime', { language: 'HTML', stargazers_count: 2, description: 'From API' }),
+      repo('studdy-system', { fork: true, language: 'JavaScript', description: null }),
+      repo('ignored'),
+    ])
+    expect(cards).toEqual([
+      { name: 'studdy-system', title: 'Studdy', description: 'Tutoring platform', language: 'JavaScript', stars: 0, url: 'https://github.com/u/studdy-system' },
+      { name: 'ReelTime', title: 'ReelTime', description: 'From API', language: 'HTML', stars: 2, url: 'https://github.com/u/reeltime' },
+    ])
   })
 
-  it('fills a missing description and keeps a missing language as null', () => {
-    const [card] = toRepoCards([repo('x', '2026-01-01', { description: null, language: null })])
-    expect(card.description).toBe('No description')
-    expect(card.language).toBeNull()
-  })
-
-  it('returns [] for no repos', () => {
-    expect(toRepoCards([])).toEqual([])
-  })
-})
-
-describe('repoNameFromUrl', () => {
-  it('extracts the repo name from a GitHub URL', () => {
-    expect(repoNameFromUrl('https://github.com/johannn07/launchup')).toBe('launchup')
-    expect(repoNameFromUrl('https://github.com/johannn07/Chroma/')).toBe('Chroma')
-    expect(repoNameFromUrl(undefined)).toBeNull()
+  it('falls back to the content when the API had nothing', () => {
+    expect(mergeFeatured('u', featured, null)).toEqual([
+      { name: 'studdy-system', title: 'Studdy', description: 'Tutoring platform', language: null, stars: null, url: 'https://github.com/u/studdy-system' },
+      { name: 'ReelTime', title: 'ReelTime', description: 'No description', language: null, stars: null, url: 'https://github.com/u/ReelTime' },
+    ])
   })
 })
 
@@ -67,7 +62,7 @@ describe('fetchRepos', () => {
     let called = ''
     const ok = (async (url: string) => {
       called = url
-      return new Response(JSON.stringify([repo('a', '2026-01-01')]), { status: 200 })
+      return new Response(JSON.stringify([repo('a')]), { status: 200 })
     }) as unknown as typeof fetch
     const res = await fetchRepos('johannn07', ok)
     expect(called).toBe('https://api.github.com/users/johannn07/repos?sort=pushed&per_page=100')

@@ -30,6 +30,8 @@ export type Project = {
   tech: string[]
   /** Paths under public/. images[0] is the card cover. */
   images: string[]
+  /** Optional trailer under public/ (e.g. .mp4); shown first in the project's carousel. */
+  video?: string
   liveUrl?: string
   liveLabel?: 'Live Demo' | 'Play'
   repoUrl?: string

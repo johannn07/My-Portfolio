@@ -29,6 +29,12 @@ describe('projects', () => {
     }
   })
 
+  it('every trailer video exists in public/', () => {
+    for (const p of projects) {
+      if (p.video) expect(publicFileExists(p.video), `${p.slug}: missing public/${p.video}`).toBe(true)
+    }
+  })
+
   it('every project links somewhere, over https', () => {
     for (const p of projects) {
       expect(Boolean(p.liveUrl || p.repoUrl), `${p.slug} has no liveUrl or repoUrl`).toBe(true)

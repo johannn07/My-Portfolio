@@ -7,26 +7,39 @@ import { TechStack } from './components/TechStack/TechStack'
 import { Projects } from './components/Projects/Projects'
 import { GitHubRepos } from './components/GitHubRepos/GitHubRepos'
 import { ContactForm } from './components/ContactForm/ContactForm'
+import { ProjectPage } from './components/ProjectPage/ProjectPage'
 import { ToastProvider } from './components/Toast/Toast'
 import { useReveal } from './hooks/useReveal'
 import { useScrollToHash } from './hooks/useScrollToHash'
+import { useRoute } from './lib/router'
+
+function Home() {
+  // Runs each time Home mounts — on first load and when coming back from a project page.
+  useScrollToHash()
+  return (
+    <>
+      <Hero />
+      <About />
+      <TechStack />
+      <Projects />
+      <GitHubRepos user="johannn07" />
+      <ContactForm />
+    </>
+  )
+}
 
 export default function App() {
   useReveal()
-  useScrollToHash()
+  const route = useRoute()
   return (
     <ToastProvider>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header actions={<ThemeToggle />} />
+      {/* Remount per page so the active-section tracking re-attaches to the home sections. */}
+      <Header key={route.name} onHome={route.name === 'home'} actions={<ThemeToggle />} />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <About />
-        <TechStack />
-        <Projects />
-        <GitHubRepos user="johannn07" />
-        <ContactForm />
+        {route.name === 'project' ? <ProjectPage key={route.slug} slug={route.slug} /> : <Home />}
       </main>
       <Footer />
     </ToastProvider>

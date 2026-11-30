@@ -14,19 +14,19 @@ Personal portfolio of **John Anthony S. Besañez (johannn)**, a full-stack and g
 | Challenge requirement | Where it lives |
 |---|---|
 | **Home** — name, profile picture, short bio, intro animation | `src/components/Hero` (photo swaps between “Me” and “Still Me” on click) |
-| **Projects** — ≥ 2 projects with title, description, tech, image and links | `src/components/Projects`, `ProjectCard`, data in `src/content/projects.ts` |
+| **Projects** — ≥ 2 projects with title, description, tech, image and links | Swipeable row of cards (`src/components/Projects`); each opens its own page (`ProjectPage`) with a media carousel (Chroma’s trailer included), full write-up, tech and links. Data in `src/content/projects.ts` |
 | **Contact** — name / email / message form with a success alert | `src/components/ContactForm` + `Toast` (validated inline, no email is actually sent) |
 | Responsive (mobile → desktop) | CSS Grid / Flexbox, checked at 360, 768 and 1280 px |
 | Smooth navigation | Sticky header, smooth scrolling, active-section highlight (`useActiveSection`) |
 | **Bonus:** dark mode that remembers your choice | `ThemeToggle` + `useTheme`, saved in `localStorage`, no flash on load |
-| **Bonus:** GitHub repos from the GitHub API | `src/components/GitHubRepos` (with loading, empty and rate-limit fallbacks) |
+| **Bonus:** GitHub repos from the GitHub API | `src/components/GitHubRepos` — hand-picked repos (`src/content/github.ts`) with live language and star counts; still renders if the API is rate-limited or offline |
 | **Bonus:** animations | Hero intro, scroll fade-ins (`useReveal`), hover effects — all respect *reduced motion* |
 | **Bonus:** deployed online | GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) |
 | Extra: About, Tech Stack, résumé & CV downloads | `src/components/About`, `src/components/TechStack`, files in `public/files/` |
 
 ## Technologies
 
-React 19 · TypeScript · Vite · CSS Modules + CSS custom properties (no CSS framework) · react-icons · Vitest + React Testing Library · GitHub REST API · GitHub Actions · GitHub Pages
+React 19 · TypeScript · Vite · History-API routing (with a `404.html` fallback for GitHub Pages) · CSS Modules + CSS custom properties (no CSS framework) · react-icons · Vitest + React Testing Library · GitHub REST API · GitHub Actions · GitHub Pages
 
 ## Setup
 
@@ -49,6 +49,8 @@ Every push to `main` runs the tests, builds, and deploys to GitHub Pages.
 All content lives in typed data files under `src/content/` — components never hard-code it.
 
 - **A project:** add screenshots to `public/projects/<slug>-1.webp` and an entry to `projects.ts`.
+- **A GitHub repo in “More on GitHub”:** add `{ name, title?, description? }` to `github.ts`.
+- **A project trailer:** put the video in `public/projects/` and set `video` on the project — it plays first in that project’s carousel.
 - **A technology:** add `{ name, icon? }` to a group in `techStack.ts`.
 - **A job, school or certification:** edit `about.ts` (certifications sort themselves newest-first).
 - **A profile photo:** drop a square image in `public/profile/` and add it to `photos` in `profile.ts`.

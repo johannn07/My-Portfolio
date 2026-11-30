@@ -1,50 +1,94 @@
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+.wrap {
+  position: relative;
   margin-top: var(--space-6);
 }
 
-@media (min-width: 40rem) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* Native horizontal scroll: swipe on touch, trackpad / shift+wheel on desktop. */
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(80%, 22rem);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.5rem 0.25rem 1.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent;
+}
 
-  /* With an odd count, the first (featured) project spans the full row. */
-  .grid > :first-child:nth-last-child(odd) {
-    grid-column: 1 / -1;
+@media (min-width: 48rem) {
+  .row {
+    grid-auto-columns: calc((100% - 2 * 1.25rem) / 2.4);
   }
 }
 
-@media (min-width: 68.75rem) {
-  .grid[data-many='true'] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .grid[data-many='true'] > :first-child:nth-last-child(odd) {
-    grid-column: auto;
+@media (min-width: 68rem) {
+  .row {
+    grid-auto-columns: calc((100% - 2 * 1.25rem) / 2.6);
   }
 }
 
-/* Full-row featured card: image beside text on wide screens. */
-@media (min-width: 56rem) {
-  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) {
-    flex-direction: row;
-  }
+.row:focus-visible {
+  outline-offset: 4px;
+}
 
-  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) > :first-child {
-    flex: 1.15;
-    aspect-ratio: auto;
-    min-height: 100%;
-    border-bottom: 0;
-    border-right: 1px solid var(--border);
-  }
+.item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
 
-  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) img {
-    object-position: center;
-  }
+/* Fade the edge that has more cards behind it. */
+.wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 1.25rem;
+  width: 3rem;
+  background: linear-gradient(to right, transparent, var(--bg));
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
 
-  .grid:not([data-many='true']) > :first-child:nth-last-child(odd) > :last-child {
-    flex: 1;
-  }
+.wrap[data-at-end='true']::after {
+  opacity: 0;
+}
+
+.arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 150ms ease;
+}
+
+.arrow:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.arrow:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
