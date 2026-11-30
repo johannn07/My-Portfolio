@@ -1,0 +1,84 @@
+.figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+
+.button:hover {
+  transform: rotate(-1.5deg);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: clamp(9rem, 7rem + 10vw, 15rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 220ms ease, transform 320ms var(--ease-out);
+}
+
+.photo[data-active='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.captionIcon {
+  color: var(--accent);
+  transition: transform 300ms var(--ease-out);
+}
+
+.button:hover + .caption .captionIcon {
+  transform: rotate(180deg);
+}
+
+.captionText {
+  animation: pop 220ms var(--ease-out);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

@@ -1,5 +1,7 @@
 import { Header } from './components/Header/Header'
 import { Footer } from './components/Footer/Footer'
+import { Hero } from './components/Hero/Hero'
+import { ThemeToggle } from './components/ThemeToggle/ThemeToggle'
 
 export default function App() {
   return (
@@ -7,8 +9,10 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header />
-      <main id="main" tabIndex={-1} />
+      <Header actions={<ThemeToggle />} />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+      </main>
       <Footer />
     </>
   )
