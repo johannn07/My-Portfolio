@@ -57,3 +57,18 @@ export async function fetchRepos(user: string, fetchImpl: typeof fetch = fetch, 
     return { ok: false, reason: 'network' }
   }
 }
+
+/** Public repo count for the hero tile, or null on any failure (the tile then just links out). */
+export async function fetchRepoCount(user: string, fetchImpl: typeof fetch = fetch, signal?: AbortSignal): Promise<number | null> {
+  try {
+    const res = await fetchImpl(`https://api.github.com/users/${encodeURIComponent(user)}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal,
+    })
+    if (!res.ok) return null
+    const { public_repos } = (await res.json()) as { public_repos?: unknown }
+    return typeof public_repos === 'number' ? public_repos : null
+  } catch {
+    return null
+  }
+}

@@ -1,0 +1,53 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* Sits just below-right of the pointer, so the real cursor stays visible. */
+.label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 91;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pill {
+  display: inline-block;
+  margin: 1.1rem 0 0 0.9rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.3rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--text) 18%, transparent); /* chunky pixel-art shadow */
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: top left;
+  transition: opacity 140ms ease, scale 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.label[data-visible='true'] .pill {
+  opacity: 1;
+  scale: 1;
+}
+
+.label[data-visible='false'] .pill {
+  transition-duration: 100ms, 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    scale: 1;
+    transition: opacity 120ms ease;
+  }
+}

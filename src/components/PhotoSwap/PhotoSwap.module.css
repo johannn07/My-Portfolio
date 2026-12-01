@@ -117,3 +117,16 @@
     transform: translateY(4px);
   }
 }
+
+/* Fill mode: the photo spans its container (used in the hero's bento tile). */
+.fill {
+  justify-items: stretch;
+}
+
+.fill .frame {
+  width: 100%;
+}
+
+.fill .caption {
+  justify-self: center;
+}

@@ -7,6 +7,7 @@ import { projects } from './projects'
 import { techStack } from './techStack'
 import { about } from './about'
 import { profile } from './profile'
+import { PHOTO_WIDTHS, photoVariant } from '../lib/photos'
 import { findMissingTech } from '../lib/content'
 
 const publicFileExists = (path: string) => existsSync(resolve(process.cwd(), 'public', path))
@@ -70,5 +71,10 @@ describe('about', () => {
 describe('profile', () => {
   it('every photo exists', () => {
     for (const ph of profile.photos) expect(publicFileExists(ph.src), `missing public/${ph.src}`).toBe(true)
+  })
+
+  it('every photo has its smaller variants (for srcset)', () => {
+    for (const ph of profile.photos)
+      for (const w of PHOTO_WIDTHS) expect(publicFileExists(photoVariant(ph.src, w)), `missing ${photoVariant(ph.src, w)}`).toBe(true)
   })
 })

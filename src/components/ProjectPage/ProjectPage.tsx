@@ -103,13 +103,13 @@ export function ProjectPage({ slug }: { slug: string }) {
 
           <div className={styles.links}>
             {p.liveUrl && (
-              <a href={p.liveUrl} className={styles.primary} {...external}>
+              <a href={p.liveUrl} className={styles.primary} data-cursor={p.liveLabel ?? 'Open'} {...external}>
                 {liveLabel === 'Play' ? <FiPlay aria-hidden="true" /> : <FiArrowUpRight aria-hidden="true" />}
                 {liveLabel}
               </a>
             )}
             {p.repoUrl && (
-              <a href={p.repoUrl} className={styles.secondary} {...external}>
+              <a href={p.repoUrl} className={styles.secondary} data-cursor="Code" {...external}>
                 <FiGithub aria-hidden="true" /> Source Code
               </a>
             )}

@@ -63,7 +63,7 @@ export function GitHubRepos({ user, fetchImpl, timeoutMs = 8000 }: Props) {
             data-reveal="sticker"
             style={{ '--i': i * 2, '--tilt': `${tiltFor(i + 3) / 2}deg` } as CSSProperties}
           >
-            <a href={r.url} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
+            <a href={r.url} target="_blank" rel="noopener noreferrer" className={styles.cardLink} data-cursor="Open">
               <h3 className={styles.name}>
                 <FiGithub aria-hidden="true" />
                 {r.title}

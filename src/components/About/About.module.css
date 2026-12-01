@@ -5,32 +5,35 @@
   margin-top: var(--space-6);
 }
 
-/* Desktop: Certifications spans down beside Education, so the two share a bottom edge.
-   `contain: size` stops the (long) certifications list from stretching the rows —
-   the card takes whatever height the left column gives it and scrolls inside. */
+/* Bento, matching the hero tiles.
+   Tablet: Experience across the top, then Education + Résumé, then Certifications.
+   Desktop: a wide Experience tile beside the Résumé tile; Education beside wide Certifications.
+   `contain: size` stops the long certifications list from stretching its row —
+   the tile takes the height Education gives it and scrolls inside. */
+@media (min-width: 40rem) {
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'exp exp'
+      'edu files'
+      'certs certs';
+  }
+
+  .areaExp { grid-area: exp; }
+  .areaFiles { grid-area: files; }
+  .areaEdu { grid-area: edu; }
+  .areaCerts { grid-area: certs; }
+}
+
 @media (min-width: 56.25rem) {
   .layout {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
-      'exp files'
-      'exp certs'
-      'edu certs';
-  }
-
-  .areaExp {
-    grid-area: exp;
-  }
-
-  .areaFiles {
-    grid-area: files;
-  }
-
-  .areaEdu {
-    grid-area: edu;
+      'exp exp files'
+      'edu certs certs';
   }
 
   .areaCerts {
-    grid-area: certs;
     contain: size;
     min-height: 16rem;
   }
@@ -43,8 +46,9 @@
   min-height: 0;
   padding: var(--space-5) var(--space-3) var(--space-3) var(--space-5);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 /* Each card body scrolls on its own so future entries don't stretch the page. */
@@ -87,7 +91,12 @@
   color: var(--muted);
 }
 
+/* Icon chip, same as the hero tiles. */
 .blockTitle svg {
+  box-sizing: content-box;
+  padding: 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.95rem;
 }
@@ -236,4 +245,16 @@
 .certMeta {
   font-size: var(--text-xs);
   color: var(--muted);
+}
+
+@media (min-width: 56.25rem) {
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .cert:nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
 }

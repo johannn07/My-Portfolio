@@ -77,6 +77,9 @@ export function Projects() {
     return () => io.disconnect()
   }, [])
 
+  // Word beside the pointer (CursorFX): open the centred card, or slide to a peeking one.
+  const CURSOR: Record<SlideState, string | undefined> = { current: 'View', next: 'Next', prev: 'Back', off: undefined }
+
   const stateOf = (k: number): SlideState =>
     k === pos ? 'current' : k === pos - 1 ? 'prev' : k === pos + 1 ? 'next' : 'off'
 
@@ -115,7 +118,7 @@ export function Projects() {
               const clone = k === 0 || k === n + 1
               const state = stateOf(k)
               return clone ? (
-                <div key={`clone-${k}`} className={styles.slide} data-slide-state={state} data-clone aria-hidden="true" inert onClickCapture={onPeekClick(state)}>
+                <div key={`clone-${k}`} className={styles.slide} data-slide-state={state} data-cursor={CURSOR[state]} data-clone aria-hidden="true" inert onClickCapture={onPeekClick(state)}>
                   <ProjectCard project={p} wide />
                 </div>
               ) : (
@@ -123,6 +126,7 @@ export function Projects() {
                   key={p.slug}
                   className={styles.slide}
                   data-slide-state={state}
+                  data-cursor={CURSOR[state]}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${k} of ${n}`}

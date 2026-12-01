@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fetchRepos, mergeFeatured, type GitHubRepo } from './github'
+import { fetchRepoCount, fetchRepos, mergeFeatured, type GitHubRepo } from './github'
 
 const repo = (name: string, over: Partial<GitHubRepo> = {}): GitHubRepo => ({
   name,
@@ -67,5 +67,28 @@ describe('fetchRepos', () => {
     const res = await fetchRepos('johannn07', ok)
     expect(called).toBe('https://api.github.com/users/johannn07/repos?sort=pushed&per_page=100')
     expect(res.ok && res.repos[0].name).toBe('a')
+  })
+})
+
+describe('fetchRepoCount', () => {
+  it('reads public_repos from the user endpoint', async () => {
+    let called = ''
+    const ok = (async (url: string) => {
+      called = url
+      return new Response(JSON.stringify({ public_repos: 23 }), { status: 200 })
+    }) as unknown as typeof fetch
+    expect(await fetchRepoCount('johannn07', ok)).toBe(23)
+    expect(called).toBe('https://api.github.com/users/johannn07')
+  })
+
+  it('returns null on any failure so the tile can fall back', async () => {
+    const bad = (async () => new Response('{}', { status: 403 })) as unknown as typeof fetch
+    const boom = (async () => {
+      throw new TypeError('offline')
+    }) as unknown as typeof fetch
+    const odd = (async () => new Response(JSON.stringify({ public_repos: 'x' }), { status: 200 })) as unknown as typeof fetch
+    expect(await fetchRepoCount('u', bad)).toBeNull()
+    expect(await fetchRepoCount('u', boom)).toBeNull()
+    expect(await fetchRepoCount('u', odd)).toBeNull()
   })
 })

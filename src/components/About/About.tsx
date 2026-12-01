@@ -66,6 +66,7 @@ export function About() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.view}
+                  data-cursor="Open"
                   aria-label={`View ${d.label} in a new tab`}
                 >
                   View <FiExternalLink aria-hidden="true" />
