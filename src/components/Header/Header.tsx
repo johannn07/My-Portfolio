@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { SECTIONS } from '../Section/sections'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { homeHref, linkClick } from '../../lib/router'
@@ -9,6 +9,7 @@ const IDS = SECTIONS.map((s) => s.id)
 /** Sticky top bar: handle, section links, and a slot for the theme toggle. */
 export function Header({ actions, onHome = true }: { actions?: ReactNode; onHome?: boolean }) {
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const active = useActiveSection(IDS)
   // On the home page section links are plain in-page anchors; from a project page
   // they navigate back home (in-app) and then scroll to the section.
@@ -19,7 +20,12 @@ export function Header({ actions, onHome = true }: { actions?: ReactNode; onHome
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      // Focus was on a link that is about to hide: hand it back to the menu button.
+      if (document.getElementById('site-nav')?.contains(document.activeElement)) menuButton.current?.focus()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
@@ -49,6 +55,7 @@ export function Header({ actions, onHome = true }: { actions?: ReactNode; onHome
         <div className={styles.actions}>
           {actions}
           <button
+            ref={menuButton}
             type="button"
             className={styles.menuButton}
             aria-controls="site-nav"

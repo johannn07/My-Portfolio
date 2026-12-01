@@ -14,12 +14,12 @@ describe('PhotoSwap', () => {
     expect(screen.getByRole('img', { name: 'Photo A' })).toBeVisible()
     expect(screen.getByText('Me')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Show next photo: Still Me' }))
+    await user.click(screen.getByRole('button', { name: 'Photo A. Show next photo: Still Me' }))
 
     expect(screen.getByRole('img', { name: 'Photo B' })).toBeInTheDocument()
     expect(screen.queryByRole('img', { name: 'Photo A' })).not.toBeInTheDocument()
     expect(screen.getByText('Still Me')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Show next photo: Me' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Photo B. Show next photo: Me' })).toBeInTheDocument()
   })
 
   it('renders no button when there is only one photo', () => {

@@ -47,7 +47,7 @@ export function PhotoSwap({ photos }: { photos: Photo[] }) {
         type="button"
         className={styles.button}
         onClick={swap}
-        aria-label={`Show next photo: ${next.label}`}
+        aria-label={`${current.alt}. Show next photo: ${next.label}`}
       >
         {frame}
       </button>

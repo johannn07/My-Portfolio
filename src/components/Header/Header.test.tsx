@@ -25,3 +25,16 @@ describe('Header', () => {
     expect(button).toHaveAttribute('aria-expanded', 'false')
   })
 })
+
+describe('Header menu keyboard', () => {
+  it('Escape closes the menu and puts focus back on the menu button', async () => {
+    const user = userEvent.setup()
+    render(<Header />)
+    const button = screen.getByRole('button', { name: /menu/i })
+    await user.click(button)
+    screen.getAllByRole('link', { name: 'About' })[0].focus()
+    await user.keyboard('{Escape}')
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button).toHaveFocus()
+  })
+})
