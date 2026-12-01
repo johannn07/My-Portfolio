@@ -160,13 +160,6 @@ textarea {
   rotate: 0deg;
 }
 
-/* Sticky stacking sections (see hooks/useStickyStack.ts). Opaque so the next one covers the last. */
-[data-stack] {
-  position: sticky;
-  top: var(--stick-top, var(--header-h));
-  background: var(--bg);
-}
-
 /* Section anchors: invisible markers at each section's natural position. */
 [data-anchor] {
   height: 0;

@@ -24,8 +24,3 @@ export function tiltFor(i: number): number {
   // ×40 mod 9 steps by 4, so neighbours get scattered tilts (0, 4, 8, 3, 7, …).
   return (((i * 40) % 9) - 4) / 2
 }
-
-/** Sticky `top` for a section: short ones pin under the header; tall ones pin once their bottom reaches the screen bottom. */
-export function stickyTop(headerH: number, viewportH: number, sectionH: number): number {
-  return Math.min(headerH, viewportH - sectionH)
-}

@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <>
     <div id="home" data-anchor aria-hidden="true" />
-    <section aria-labelledby="home-heading" className={styles.hero} data-stack>
+    <section aria-labelledby="home-heading" className={styles.hero}>
       <div className={styles.inner}>
         <div className={styles.photo} data-intro="1">
           <PhotoSwap photos={profile.photos} />

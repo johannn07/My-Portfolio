@@ -92,3 +92,12 @@
   background: var(--accent);
   border-color: var(--accent);
 }
+
+/* Wide variant (carousel): a shorter image so a 3/4-width card isn't too tall. */
+.wide .media {
+  aspect-ratio: 2 / 1;
+}
+
+.wide .title {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}

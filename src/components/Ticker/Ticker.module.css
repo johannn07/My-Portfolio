@@ -1,6 +1,5 @@
 /* Clips the tilted band sideways only, so it never causes horizontal scroll. */
 .clip {
-  position: relative; /* paints above a pinned section, in page order */
   overflow-x: clip;
   padding-block: var(--space-4);
 }

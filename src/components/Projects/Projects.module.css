@@ -1,3 +1,147 @@
-.wrap {
+.carousel {
   margin-top: var(--space-6);
+}
+
+/* The slide width, gap and side peek are all relative to this box. */
+.viewport {
+  container-type: inline-size;
+  /* Visible so the teased neighbours run out to the screen edge; the section clips sideways overflow. */
+  overflow: visible;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-block: 0.75rem 1rem;
+}
+
+.track {
+  --slide: 75cqi;
+  --gap: 2.5cqi;
+  --peek: calc((100cqi - var(--slide)) / 2);
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(calc(var(--peek) - var(--pos) * (var(--slide) + var(--gap))));
+  transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.track[data-animate='false'] {
+  transition: none;
+}
+
+@media (max-width: 40rem) {
+  .track {
+    --slide: 84cqi;
+    --gap: 3cqi;
+  }
+}
+
+.slide {
+  flex: none;
+  width: var(--slide);
+  transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1), opacity 450ms ease, filter 450ms ease;
+}
+
+/* Neighbours are teased at the sides: smaller, dimmer, and clickable to bring forward. */
+.slide[data-slide-state='prev'],
+.slide[data-slide-state='next'],
+.slide[data-slide-state='off'] {
+  opacity: 0.45;
+  transform: scale(0.9);
+  filter: saturate(0.6);
+  cursor: pointer;
+}
+
+.slide[data-slide-state='prev'] {
+  transform-origin: right center;
+}
+
+.slide[data-slide-state='next'] {
+  transform-origin: left center;
+}
+
+.slide[data-slide-state='prev']:hover,
+.slide[data-slide-state='next']:hover {
+  opacity: 0.7;
+}
+
+/* Peeking cards don't do their own hover lift. */
+.slide:not([data-slide-state='current']) a {
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.pause:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* 24px-tall hit area around a slim bar. */
+.dot {
+  position: relative;
+  width: 2rem;
+  height: 1.5rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before,
+.dotFill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 999px;
+}
+
+.dot::before {
+  content: '';
+  background: var(--border);
+}
+
+.dotFill {
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.dot[aria-current='true'] .dotFill {
+  transform: scaleX(1);
+}
+
+.dotFill[data-running='true'] {
+  animation: countdown 4000ms linear both;
+}
+
+@keyframes countdown {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

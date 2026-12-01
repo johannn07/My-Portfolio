@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { scrollProgress, sectionIndexAt, stickyTop, tiltFor, wrapOffset } from './motion'
+import { scrollProgress, sectionIndexAt, tiltFor, wrapOffset } from './motion'
 
 describe('scrollProgress', () => {
   it('is 0 at the top, 1 at the bottom, clamped in between', () => {
@@ -39,16 +39,6 @@ describe('wrapOffset', () => {
 
   it('returns 0 for a zero width', () => {
     expect(wrapOffset(-50, 0)).toBe(0)
-  })
-})
-
-describe('stickyTop', () => {
-  it('pins short sections just under the header', () => {
-    expect(stickyTop(64, 800, 500)).toBe(64)
-  })
-
-  it('lets tall sections scroll until their bottom reaches the screen bottom, then pins', () => {
-    expect(stickyTop(64, 800, 1500)).toBe(-700)
   })
 })
 

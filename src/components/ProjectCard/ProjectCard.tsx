@@ -5,10 +5,10 @@ import type { Project } from '../../content/types'
 import styles from './ProjectCard.module.css'
 
 /** Compact card: cover, title and role. The whole card opens the project's page. */
-export function ProjectCard({ project: p }: { project: Project }) {
+export function ProjectCard({ project: p, wide = false }: { project: Project; wide?: boolean }) {
   const to = projectPath(p.slug)
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${wide ? styles.wide : ''}`}>
       <a href={to} onClick={linkClick(to)} className={styles.link}>
         <div className={styles.media}>
           <img

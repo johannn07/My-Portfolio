@@ -7,9 +7,7 @@ type Props = { id: SectionId; title?: string; intro?: ReactNode; children: React
 
 /**
  * A numbered page section: mono label `02 · About`, an h2 heading, optional intro line.
- * Sections are sticky and stack over each other as you scroll. Because a pinned section
- * reports its pinned position, links and scroll-tracking target the invisible anchor
- * placed just before it (which always sits at the section's natural position).
+ * Links and scroll-tracking target the invisible anchor placed just before it.
  */
 export function Section({ id, title, intro, children }: Props) {
   const index = SECTIONS.findIndex((s) => s.id === id)
@@ -18,7 +16,7 @@ export function Section({ id, title, intro, children }: Props) {
   return (
     <>
       <div id={id} data-anchor aria-hidden="true" />
-      <section aria-labelledby={headingId} className={styles.section} data-stack>
+      <section aria-labelledby={headingId} className={styles.section}>
         <div className={styles.inner}>
           <p className={styles.label} aria-hidden="true">
             {String(index + 1).padStart(2, '0')} · {label}
