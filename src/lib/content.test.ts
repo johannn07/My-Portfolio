@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findMissingTech, projectMedia, sortCerts, sortProjects } from './content'
+import { IMAGE_MS, findMissingTech, projectMedia, sortCerts, sortProjects, spotlightMs } from './content'
 import type { Cert, Project } from '../content/types'
 
 const p = (over: Partial<Project>): Project => ({
@@ -53,5 +53,20 @@ describe('findMissingTech', () => {
     expect(
       findMissingTech([p({ slug: 'x', tech: ['React', 'Rust'] })], [{ group: 'F', items: [{ name: 'react' }] }]),
     ).toEqual([{ slug: 'x', tech: 'Rust' }])
+  })
+})
+
+describe('spotlightMs', () => {
+  const shots = (n: number) => Array.from({ length: n }, (_, i) => `projects/x-${i + 1}.webp`)
+
+  it('gives screenshot projects one full pass of their screenshots, at least 4 s', () => {
+    expect(IMAGE_MS).toBe(1500)
+    expect(spotlightMs({ images: shots(6) })).toBe(9000)
+    expect(spotlightMs({ images: shots(1) })).toBe(4000)
+  })
+
+  it('gives trailer projects the trailer’s length (15 s until it is known)', () => {
+    expect(spotlightMs({ images: shots(6), video: 'projects/x.mp4' }, 15300)).toBe(15300)
+    expect(spotlightMs({ images: shots(6), video: 'projects/x.mp4' })).toBe(15000)
   })
 })

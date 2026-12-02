@@ -3,8 +3,9 @@
   top: 0;
   z-index: 20;
   height: var(--header-h);
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: saturate(140%) blur(10px);
+  /* Nearly opaque instead of a frosted blur: a backdrop blur is costly to paint on every
+     scroll frame (and on the first frame) on phones without much GPU headroom. */
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
   border-bottom: 1px solid var(--border);
 }
 

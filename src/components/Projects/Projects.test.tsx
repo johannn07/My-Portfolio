@@ -30,18 +30,20 @@ describe('Projects carousel', () => {
     }
   })
 
-  it('advances to the next project on its own every few seconds', () => {
+  it('keeps each project in the spotlight for its trailer or one pass of its screenshots', () => {
     render(<Projects />)
-    act(() => vi.advanceTimersByTime(4000))
+    act(() => vi.advanceTimersByTime(14900))
+    expect(current()).toBe('Chroma') // trailer: 15 s until its real length is known
+    act(() => vi.advanceTimersByTime(100))
     expect(current()).toBe('LaunchUp Enhanced')
-    act(() => vi.advanceTimersByTime(4000))
+    act(() => vi.advanceTimersByTime(9000)) // 6 screenshots × 1.5 s
     expect(current()).toBe('CookBook')
   })
 
   it('pauses while hovered', () => {
     render(<Projects />)
     fireEvent.mouseEnter(screen.getByRole('region', { name: 'Featured projects' }))
-    act(() => vi.advanceTimersByTime(12000))
+    act(() => vi.advanceTimersByTime(30000))
     expect(current()).toBe('Chroma')
   })
 
@@ -55,7 +57,7 @@ describe('Projects carousel', () => {
     const pause = screen.getByRole('button', { name: 'Pause slideshow' })
     fireEvent.click(pause)
     expect(screen.getByRole('button', { name: 'Play slideshow' })).toBeInTheDocument()
-    act(() => vi.advanceTimersByTime(12000))
+    act(() => vi.advanceTimersByTime(30000))
     expect(current()).toBe('CookBook')
   })
 
@@ -74,11 +76,34 @@ describe('Projects carousel timing', () => {
     render(<Projects />)
     act(() => vi.advanceTimersByTime(3000))
     fireEvent.click(screen.getAllByRole('button', { name: /Show project \d of 3/ })[2])
-    act(() => vi.advanceTimersByTime(3000))
+    act(() => vi.advanceTimersByTime(7000))
     expect(current()).toBe('CookBook') // not cut short by the old timer
-    act(() => vi.advanceTimersByTime(1000)) // 4 s after the click → moves on
+    act(() => vi.advanceTimersByTime(500)) // 5 screenshots × 1.5 s after the click → moves on
     act(() => vi.advanceTimersByTime(700)) // the clone snaps to the real first slide
     expect(current()).toBe('Chroma')
     expect(document.querySelector('[data-slide-state="current"]')).not.toHaveAttribute('data-clone')
+  })
+})
+
+describe('Projects media loading', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('does not load the trailer until the carousel has actually been seen on screen', () => {
+    const observers: IntersectionObserverCallback[] = []
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(cb: IntersectionObserverCallback) {
+          observers.push(cb)
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    )
+    const { container } = render(<Projects />)
+    expect(container.querySelector('video')).toBeNull()
+    act(() => observers.forEach((cb) => cb([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver)))
+    expect(container.querySelector('video')).not.toBeNull()
   })
 })

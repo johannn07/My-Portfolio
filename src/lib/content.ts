@@ -28,3 +28,17 @@ export function findMissingTech(projects: Pick<Project, 'slug' | 'tech'>[], grou
   const known = new Set(groups.flatMap((g) => g.items.map((i) => i.name.toLowerCase())))
   return projects.flatMap((p) => p.tech.filter((t) => !known.has(t.toLowerCase())).map((tech) => ({ slug: p.slug, tech })))
 }
+
+/** How long each screenshot shows on a project card in the spotlight. */
+export const IMAGE_MS = 1500
+const MIN_SPOTLIGHT_MS = 4000
+const DEFAULT_TRAILER_MS = 15000
+
+/**
+ * How long a project stays in the Projects spotlight: its trailer's length (`videoMs`, once the
+ * video has loaded its metadata), or one full pass of its screenshots — never under 4 s.
+ */
+export function spotlightMs(p: Pick<Project, 'images' | 'video'>, videoMs?: number): number {
+  if (p.video) return videoMs ?? DEFAULT_TRAILER_MS
+  return Math.max(MIN_SPOTLIGHT_MS, p.images.length * IMAGE_MS)
+}

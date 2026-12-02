@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { wrapOffset } from '../../lib/motion'
 import styles from './AutoScroller.module.css'
 
@@ -13,10 +13,28 @@ type Props = { label: string; items: Item[]; speed?: number; className?: string 
  * - No scrollbar or arrows. Touch screens (no hover) can still swipe it.
  * - Reduced motion: no drift, but hover-wheel and swipe still work.
  * Positions go straight to `transform` each frame — no React re-renders.
+ * The hidden looping copies are only rendered once the row comes within ~400px of the
+ * screen, so they don't add to the page's first render.
  */
 export function AutoScroller({ label, items, speed = 0.3, className = '' }: Props) {
   const viewport = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLUListElement>(null)
+  // Without IntersectionObserver we can't tell when it's near, so render the copies straight away.
+  const [looping, setLooping] = useState(() => typeof IntersectionObserver === 'undefined')
+  const copies = looping ? COPIES : 1
+
+  useEffect(() => {
+    const vp = viewport.current
+    if (looping || !vp) return
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setLooping(true)
+      },
+      { rootMargin: '400px 0px' },
+    )
+    near.observe(vp)
+    return () => near.disconnect()
+  }, [looping])
 
   useEffect(() => {
     const vp = viewport.current
@@ -28,7 +46,7 @@ export function AutoScroller({ label, items, speed = 0.3, className = '' }: Prop
     let raf = 0
     let paused = false
     let visible = typeof IntersectionObserver === 'undefined'
-    const loopWidth = () => tr.scrollWidth / COPIES
+    const loopWidth = () => tr.scrollWidth / copies
     const paint = () => {
       offset = wrapOffset(offset, loopWidth())
       tr.style.transform = `translate3d(${offset}px, 0, 0)`
@@ -117,12 +135,12 @@ export function AutoScroller({ label, items, speed = 0.3, className = '' }: Prop
       window.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('pointercancel', onPointerUp)
     }
-  }, [speed, items.length])
+  }, [speed, items.length, copies])
 
   return (
     <div ref={viewport} className={`${styles.viewport} ${className}`} data-autoscroll>
       <ul ref={track} className={styles.track} aria-label={label}>
-        {Array.from({ length: COPIES }, (_, copy) =>
+        {Array.from({ length: copies }, (_, copy) =>
           items.map(({ key, node }) =>
             copy === 0 ? (
               <li key={key} className={styles.item}>

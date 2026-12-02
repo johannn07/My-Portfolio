@@ -134,7 +134,7 @@
 }
 
 .dotFill[data-running='true'] {
-  animation: countdown 4000ms linear both;
+  animation: countdown var(--spotlight-ms, 4000ms) linear both;
 }
 
 @keyframes countdown {
