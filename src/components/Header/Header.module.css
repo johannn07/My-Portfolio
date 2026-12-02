@@ -3,9 +3,10 @@
   top: 0;
   z-index: 20;
   height: var(--header-h);
-  /* Nearly opaque instead of a frosted blur: a backdrop blur is costly to paint on every
-     scroll frame (and on the first frame) on phones without much GPU headroom. */
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  /* Solid instead of a frosted blur: a backdrop blur is costly to paint on every scroll frame
+     (and on the first frame) on phones without much GPU headroom, and any see-through value
+     lets the bright ticker text ghost through in dark mode. */
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
