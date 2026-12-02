@@ -1,6 +1,6 @@
 # John Anthony S. Besañez — Portfolio
 
-Hello! I'm **John Anthony S. Besañez (johannn)**, a full-stack and game developer and 4th-year BSIT student at Cebu Institute of Technology – University Check out my *Personal Portolio*.
+Hello! I'm **John Anthony S. Besañez (johannn)**, a full-stack and game developer and 4th-year BSIT student at Cebu Institute of Technology – University. Check out my *Personal Portolio*.
 
 **Live site → https://johannn07.github.io/My-Portfolio/**
 
