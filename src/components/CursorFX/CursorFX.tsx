@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cursorLabelFor, sparkBurst, stepParticles, trailPoints, type Particle, type Point } from '../../lib/cursor'
+import { useMedia } from '../../hooks/useMedia'
 import styles from './CursorFX.module.css'
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)'
@@ -7,18 +8,6 @@ const REDUCED = '(prefers-reduced-motion: reduce)'
 const TRAIL_SPACING = 9 // px between trail pixels
 const MAX_PARTICLES = 260
 const PIXEL = 2 // snap to a 2px grid so everything reads as pixel art
-
-function useMedia(query: string) {
-  return useSyncExternalStore(
-    (onChange) => {
-      const mq = window.matchMedia?.(query)
-      mq?.addEventListener?.('change', onChange)
-      return () => mq?.removeEventListener?.('change', onChange)
-    },
-    () => window.matchMedia?.(query).matches ?? false,
-    () => false,
-  )
-}
 
 /**
  * Cursor effects, mouse only: a teal pixel trail, a pixel-star burst on click, and a small

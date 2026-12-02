@@ -11,6 +11,7 @@ import { ProjectPage } from './components/ProjectPage/ProjectPage'
 import { ToastProvider } from './components/Toast/Toast'
 import { ScrollSprite } from './components/ScrollSprite/ScrollSprite'
 import { CursorFX } from './components/CursorFX/CursorFX'
+import { SnapCursor } from './components/SnapCursor/SnapCursor'
 import { Ticker } from './components/Ticker/Ticker'
 import { profile } from './content/profile'
 import { techStack } from './content/techStack'
@@ -50,6 +51,7 @@ export default function App() {
       <Header key={route.name} onHome={route.name === 'home'} actions={<ThemeToggle />} />
       <ScrollSprite />
       <CursorFX />
+      <SnapCursor />
       <main id="main" tabIndex={-1}>
         {route.name === 'project' ? <ProjectPage key={route.slug} slug={route.slug} /> : <Home />}
       </main>

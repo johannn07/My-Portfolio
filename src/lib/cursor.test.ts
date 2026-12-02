@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cursorLabelFor, sparkBurst, stepParticles, trailPoints, type Particle } from './cursor'
+import { cursorLabelFor, sparkBurst, stepParticles, targetKind, trailPoints, type Particle } from './cursor'
 
 describe('cursorLabelFor', () => {
   const html = (s: string) => {
@@ -65,5 +65,20 @@ describe('stepParticles', () => {
 
   it('drops particles that have lived out their life', () => {
     expect(stepParticles([p({ age: 350 }), p()], 100)).toHaveLength(1)
+  })
+})
+
+describe('targetKind', () => {
+  it('tells text fields, clickable things and everything else apart', () => {
+    document.body.innerHTML =
+      '<p id="p">x</p><a href="/" id="a"><span id="s">y</span></a><button id="b">z</button><input id="i"><textarea id="t"></textarea><div data-cursor="View"><i id="v">c</i></div>'
+    const k = (id: string) => targetKind(document.querySelector(`#${id}`))
+    expect(k('p')).toBe('default')
+    expect(k('s')).toBe('link')
+    expect(k('b')).toBe('link')
+    expect(k('v')).toBe('link')
+    expect(k('i')).toBe('text')
+    expect(k('t')).toBe('text')
+    expect(targetKind(null)).toBe('default')
   })
 })

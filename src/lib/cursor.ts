@@ -59,3 +59,17 @@ export function stepParticles(ps: Particle[], dt: number): Particle[] {
   }
   return out
 }
+
+export type TargetKind = 'text' | 'link' | 'default'
+
+const TEXT_FIELD = 'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), textarea, select, [contenteditable="true"]'
+/** Anything clickable — what the snap cursor wraps. */
+export const CLICKABLE = 'a[href], button, [role="button"], summary, label, [data-cursor]'
+
+/** What the pointer is over: a text field, something clickable, or neither. */
+export function targetKind(el: Element | null): TargetKind {
+  if (!el || typeof el.closest !== 'function') return 'default'
+  if (el.closest(TEXT_FIELD)) return 'text'
+  if (el.closest(CLICKABLE)) return 'link'
+  return 'default'
+}

@@ -1,0 +1,69 @@
+/* The drawn pointer replaces the native one (mouse only; SnapCursor sets the attribute). */
+:global(html[data-snap-cursor]),
+:global(html[data-snap-cursor] *) {
+  cursor: none !important;
+}
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+.dot[data-shown='true'] {
+  opacity: 1;
+}
+
+/* Dark dot with a light halo: visible on any background, teal buttons included. */
+.dotInner {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--bg);
+  transition: scale 150ms ease;
+}
+
+.dot[data-down='true'] .dotInner {
+  scale: 0.5;
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 94;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 80%, transparent);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-radius 220ms ease,
+    background-color 200ms ease,
+    opacity 120ms ease;
+}
+
+.ring[data-shown='true'] {
+  opacity: 1;
+}
+
+.ring[data-snapped='true'] {
+  border-width: 2px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.ring[data-reduced='true'] {
+  transition: opacity 120ms ease;
+}

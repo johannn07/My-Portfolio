@@ -135,6 +135,7 @@ textarea {
 /* Sticker slap: drops in big and tilted, bounces down to a small resting tilt.
    Uses the individual `scale`/`rotate` properties so hover `transform`s still work. */
 [data-reveal='sticker'] {
+  position: relative;
   rotate: var(--tilt, 0deg);
 }
 
@@ -160,6 +161,21 @@ textarea {
 /* Cards straighten up when you hover them. */
 [data-reveal='sticker']:hover {
   rotate: 0deg;
+}
+
+/* Straightening and lifting moves the sticker's edge, which could slide out from under a
+   still pointer and drop the hover (and the click). While hovered, an invisible margin keeps
+   the pointer "inside". It only exists during hover, so it never overlaps a neighbour at rest. */
+[data-reveal='sticker']:hover::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+}
+
+/* The stagger delay is for the reveal only; hover should react straight away. */
+.reveal-ready [data-reveal='sticker'].is-visible:hover {
+  transition-delay: 0ms;
 }
 
 /* Section anchors: invisible markers at each section's natural position. */

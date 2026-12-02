@@ -60,6 +60,7 @@ export function GitHubRepos({ user, fetchImpl, timeoutMs = 8000 }: Props) {
           node: (
           <div
             className={styles.card}
+            data-snap
             data-reveal="sticker"
             style={{ '--i': i * 2, '--tilt': `${tiltFor(i + 3) / 2}deg` } as CSSProperties}
           >

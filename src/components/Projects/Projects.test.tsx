@@ -26,7 +26,8 @@ describe('Projects carousel', () => {
     expect(clones).toHaveLength(2)
     for (const c of clones) {
       expect(c).toHaveAttribute('aria-hidden', 'true')
-      expect(c).toHaveAttribute('inert')
+      expect(c).not.toHaveAttribute('inert') // inert would swallow clicks on the peeking clone
+      expect(c.querySelector('a')).toHaveAttribute('tabindex', '-1')
     }
   })
 
@@ -58,6 +59,13 @@ describe('Projects carousel', () => {
     fireEvent.click(pause)
     expect(screen.getByRole('button', { name: 'Play slideshow' })).toBeInTheDocument()
     act(() => vi.advanceTimersByTime(30000))
+    expect(current()).toBe('CookBook')
+  })
+
+  it('clicking the left peek on first load (a clone of the last project) slides back to it', () => {
+    const { container } = render(<Projects />)
+    fireEvent.click(container.querySelector('[data-slide-state="prev"] a')!)
+    act(() => vi.advanceTimersByTime(700)) // the clone snaps to its real twin
     expect(current()).toBe('CookBook')
   })
 

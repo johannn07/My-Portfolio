@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { skipTabOrder } from '../../lib/a11y'
 import { wrapOffset } from '../../lib/motion'
 import styles from './AutoScroller.module.css'
 
@@ -75,7 +76,10 @@ export function AutoScroller({ label, items, speed = 0.3, className = '' }: Prop
 
     // Touch: drag to swipe (there's no hover on phones).
     let dragX: number | null = null
+    // Was the last interaction a pointer (click/tap) rather than the keyboard?
+    let viaPointer = false
     const onPointerDown = (e: PointerEvent) => {
+      viaPointer = true
       if (e.pointerType !== 'touch') return
       dragX = e.clientX
       paused = true
@@ -92,9 +96,12 @@ export function AutoScroller({ label, items, speed = 0.3, className = '' }: Prop
       paused = false
     }
 
-    // Keyboard: bring a focused card into view.
+    // Keyboard: bring a focused card into view. Not for clicks — a click focuses the link too,
+    // and jumping then would move the card away before mouse-up, so the click would be lost.
+    const onKeyDown = () => (viaPointer = false)
     const onFocusIn = (e: FocusEvent) => {
       paused = true
+      if (viaPointer) return
       const li = (e.target as HTMLElement).closest('li')
       if (li) {
         offset = -li.offsetLeft + 4
@@ -111,6 +118,7 @@ export function AutoScroller({ label, items, speed = 0.3, className = '' }: Prop
     window.addEventListener('pointermove', onPointerMove)
     window.addEventListener('pointerup', onPointerUp)
     window.addEventListener('pointercancel', onPointerUp)
+    window.addEventListener('keydown', onKeyDown)
 
     const io =
       typeof IntersectionObserver === 'undefined'
@@ -134,6 +142,7 @@ export function AutoScroller({ label, items, speed = 0.3, className = '' }: Prop
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('pointercancel', onPointerUp)
+      window.removeEventListener('keydown', onKeyDown)
     }
   }, [speed, items.length, copies])
 
@@ -147,7 +156,7 @@ export function AutoScroller({ label, items, speed = 0.3, className = '' }: Prop
                 {node}
               </li>
             ) : (
-              <li key={`${key}-copy${copy}`} className={styles.item} aria-hidden="true" inert>
+              <li key={`${key}-copy${copy}`} className={styles.item} aria-hidden="true" ref={skipTabOrder}>
                 {node}
               </li>
             ),

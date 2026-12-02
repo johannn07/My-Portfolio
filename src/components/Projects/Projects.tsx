@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { FiPause, FiPlay } from 'react-icons/fi'
 import { projects } from '../../content/projects'
+import { skipTabOrder } from '../../lib/a11y'
 import { sortProjects, spotlightMs } from '../../lib/content'
 import { ProjectCard } from '../ProjectCard/ProjectCard'
 import { Section } from '../Section/Section'
@@ -130,7 +131,7 @@ export function Projects() {
               const clone = k === 0 || k === n + 1
               const state = stateOf(k)
               return clone ? (
-                <div key={`clone-${k}`} className={styles.slide} data-slide-state={state} data-cursor={CURSOR[state]} data-clone aria-hidden="true" inert onClickCapture={onPeekClick(state)}>
+                <div key={`clone-${k}`} className={styles.slide} data-slide-state={state} data-cursor={CURSOR[state]} data-clone aria-hidden="true" ref={skipTabOrder} onClickCapture={onPeekClick(state)}>
                   <ProjectCard project={p} wide />
                 </div>
               ) : (
