@@ -37,7 +37,14 @@ Personal portfolio of **John Anthony S. Besañez (johannn)**, a full-stack and g
 - **Images** are WebP; profile photos ship 480 / 800 / 1200 px copies through `srcset`.
 - **Nothing heavy loads early:** the 18 MB trailer only downloads once the Projects section is on screen, and the GitHub row adds its looping copies only when it nears the screen.
 - **Accessibility:** semantic landmarks and headings, a skip link, keyboard-reachable everything, visible focus, labelled carousels, decorative copies hidden from screen readers (but still clickable), WCAG AA contrast in both themes.
-- **Lighthouse (mobile, PageSpeed Insights):** _see below._
+- **[PageSpeed Insights](https://pagespeed.web.dev/analysis/https-johannn07-github-io-My-Portfolio/vdamccivxidky21yshktta?form_factor=mobile)** on the live site (Lighthouse 13, 2 Dec 2026):
+
+  | | Performance | Accessibility | Best Practices | SEO |
+  |---|---|---|---|---|
+  | Mobile (Moto G Power, slow 4G) | 97 | 100 | 100 | 100 |
+  | Desktop | 100 | 100 | 100 | 100 |
+
+  Mobile: content appears at 1.4 s, 10 ms of blocking time, zero layout shift.
 
 ## Technologies
 
